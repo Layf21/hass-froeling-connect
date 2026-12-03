@@ -47,7 +47,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
         hass,
         DOMAIN,
         SERVICE_SET_TIMEWINDOWS,
-        entity_domain=Platform.SENSOR,
+        entity_domain=Platform.BINARY_SENSOR,
         schema=SET_TIMEWINDOWS_SCHEMA,
         func="set_timewindows",
     )
