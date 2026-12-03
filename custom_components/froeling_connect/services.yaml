@@ -1,12 +1,19 @@
 set_timewindows:
-  description: "Set timewindows for Froeling Connect facilities."
+  description: "Set the timewindows of a Froeling Connect component. Weekdays that are left out keep their current timewindows."
   target:
     entity:
       integration: froeling_connect
       domain: sensor
   fields:
     timewindows:
-      description: "A list of timewindows to set for the facility. Take this from the timewindow sensor attributes."
+      description: "Phases per weekday, in the same format as the timewindow sensor's timewindows attribute."
       required: true
+      example: |
+        monday:
+          - start_hour: 6
+            start_minute: 0
+            end_hour: 20
+            end_minute: 0
+        saturday: []
       selector:
         object:

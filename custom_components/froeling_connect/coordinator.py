@@ -90,7 +90,7 @@ class FroelingConnectDataUpdateCoordinator(
         try:
             async with asyncio.timeout(10):
                 parameters_out = {}
-                timewondows_out = {}
+                timewindows_out = {}
                 for fid, components in self.components.items():
                     for component in components.values():
                         parameters = await component.update()
@@ -101,11 +101,11 @@ class FroelingConnectDataUpdateCoordinator(
                                 (fid, component.component_id, parameter.id)
                             ] = parameter
                         if component.time_windows:
-                            timewondows_out[(fid, component.component_id)] = (
+                            timewindows_out[(fid, component.component_id)] = (
                                 component.time_windows
                             )
             return FroelingConnectCoordinatorData(
-                parameters=parameters_out, time_windows=timewondows_out
+                parameters=parameters_out, time_windows=timewindows_out
             )
         except AuthenticationError as e:
             raise ConfigEntryAuthFailed from e
