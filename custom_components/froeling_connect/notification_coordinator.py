@@ -66,6 +66,11 @@ def latest(notes: Iterable[NotificationOverview]) -> NotificationOverview | None
     return max(notes, key=_sort_key, default=None)
 
 
+def latest_shown(notes: Iterable[NotificationOverview]) -> NotificationOverview | None:
+    """Return the newest notification that is not a connection loss."""
+    return latest(n for n in notes if not is_connection_lost(n))
+
+
 def notification_text(n: NotificationOverview, bodies: dict[int, str]) -> str | None:
     """Return the body of a notification, falling back to its subject."""
     body = bodies.get(n.id) if n.id is not None else None
@@ -244,7 +249,9 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
         wanted: list[int] = []
         for notes in new_by_facility.values():
             wanted.extend(n.id for n in reversed(notes) if not is_connection_lost(n))
-        wanted.extend(notes[0].id for notes in by_facility.values() if notes)
+        for notes in by_facility.values():
+            if (shown := latest_shown(notes)) is not None:
+                wanted.append(shown.id)
         await self._async_fetch_bodies(wanted)
         self._bodies = {
             nid: body for nid, body in self._bodies.items() if nid in current_ids

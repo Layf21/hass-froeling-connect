@@ -63,7 +63,8 @@ Notes:
   in the Fröling Connect app, not when the cause is fixed.
 * `severity` and the event type are the API's `notificationType`, lower-cased.
 * "Lost connection to the Connect server" notifications (errors without error id) happen almost nightly and are
-  never followed by a "reconnected" notification. They fire no event and do not affect the binary sensor; see the
+  never followed by a "reconnected" notification. They fire no event, are not shown as last notification and do
+  not affect the binary sensor; see the
   `last_connection_loss` sensor instead.
 * The notification text (body) needs one extra request per notification. It is fetched for the newest notification
   and for new ones (at most 5 per poll). If that request fails, the subject is used and the body is fetched on the

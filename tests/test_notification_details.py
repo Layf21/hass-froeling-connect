@@ -402,8 +402,8 @@ async def test_connection_loss_fires_no_event_and_fetches_no_body(
 ) -> None:
     """Connection losses do not fire events and need no detail request."""
     events = async_capture_events(hass, EVENT_STATE_CHANGED)
-    # New, but not the latest notification (that one gets a body for the sensor).
-    older_loss = connection_lost_raw(4000, "2026-11-05T03:00:00+01:00")
+    # The newest notification overall, still no body is needed.
+    older_loss = connection_lost_raw(4000, "2026-12-02T03:00:00+01:00")
     set_notifications(mock_froeling, [*initial_notifications_raw, older_loss])
     mock_froeling.get_notification.reset_mock()
 
@@ -456,3 +456,40 @@ async def test_last_connection_loss_sensor_unknown_without_losses(
 ) -> None:
     """Without connection losses the sensor is unknown."""
     assert hass.states.get(CONNECTION_LOST_SENSOR).state == STATE_UNKNOWN
+
+
+async def test_last_notification_skips_connection_losses(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_froeling: MagicMock,
+    initial_notifications_raw: list[dict[str, Any]],
+) -> None:
+    """A newer connection loss does not replace the last real notification."""
+    set_notifications(
+        mock_froeling,
+        [
+            *initial_notifications_raw,
+            connection_lost_raw(4000, "2026-12-02T03:00:00+01:00"),
+        ],
+    )
+
+    await refresh_notifications(hass, init_integration)
+
+    state = hass.states.get(LAST_SENSOR)
+    assert state.state == "Kesseltemperatur zu niedrig"
+    assert state.attributes["notification_id"] == 1002
+
+
+async def test_last_notification_unknown_with_only_connection_losses(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """With only connection losses the last notification sensor is unknown."""
+    set_notifications(
+        mock_froeling, [connection_lost_raw(4000, "2026-12-02T03:00:00+01:00")]
+    )
+
+    await setup_integration(hass, config_entry)
+
+    assert hass.states.get(LAST_SENSOR).state == STATE_UNKNOWN

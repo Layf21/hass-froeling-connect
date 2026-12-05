@@ -28,6 +28,7 @@ from .notification_coordinator import (
     facility_device_info,
     is_connection_lost,
     latest,
+    latest_shown,
     notification_attributes,
     notification_text,
     state_text,
@@ -166,7 +167,11 @@ class FroelingNotificationSensorBase(
 
 
 class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
-    """Sensor showing the text of the latest notification."""
+    """Sensor showing the text of the latest notification.
+
+    Connection losses are skipped: they happen almost nightly and Fröling never
+    reports the reconnect (see the "last connection loss" sensor instead).
+    """
 
     _attr_translation_key = "last_notification"
     _unrecorded_attributes = frozenset({"message"})
@@ -184,7 +189,7 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
     @property
     def native_value(self) -> str | None:
         """Return the text (body, else subject) of the latest notification."""
-        note = latest(self._notifications())
+        note = latest_shown(self._notifications())
         if note is None:
             return None
         return state_text(notification_text(note, self._bodies()))
@@ -192,7 +197,7 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
         """Return attributes of the latest notification."""
-        note = latest(self._notifications())
+        note = latest_shown(self._notifications())
         if note is None:
             return None
         return notification_attributes(note, self._bodies())
