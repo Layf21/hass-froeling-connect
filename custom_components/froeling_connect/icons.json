@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "event": {
+      "notification": {
+        "default": "mdi:bell-alert-outline"
+      }
+    },
+    "sensor": {
+      "last_notification": {
+        "default": "mdi:message-alert-outline"
+      },
+      "unread_notifications": {
+        "default": "mdi:email-alert-outline"
+      }
+    }
+  }
+}

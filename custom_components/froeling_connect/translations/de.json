@@ -18,5 +18,36 @@
                 }
             }
         }
+    },
+    "entity": {
+        "binary_sensor": {
+            "unread_problem": {
+                "name": "Ungelesene Warnung/Störung"
+            }
+        },
+        "event": {
+            "notification": {
+                "name": "Meldung",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "info": "Info",
+                            "warning": "Warnung",
+                            "error": "Fehler",
+                            "alarm": "Alarm",
+                            "unknown": "Unbekannt"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "last_notification": {
+                "name": "Letzte Meldung"
+            },
+            "unread_notifications": {
+                "name": "Ungelesene Meldungen"
+            }
+        }
     }
 }

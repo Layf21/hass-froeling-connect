@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
+from typing import Any
+
+from froeling.datamodels import NotificationOverview
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTemperature, UnitOfTime
+from homeassistant.const import EntityCategory, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import generate_entity_id
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -17,6 +20,13 @@ from .const import ATTRIBUTION, CONF_SEND_CHANGES
 from .coordinator import (
     FroelingConnectConfigEntry,
     FroelingConnectDataUpdateCoordinator,
+)
+from .notification_coordinator import (
+    STATE_MAX_LENGTH,
+    FroelingNotificationCoordinator,
+    facility_device_info,
+    latest,
+    notification_attributes,
 )
 
 device_class_unit_mapping: dict[str, str] = {
@@ -44,6 +54,11 @@ async def async_setup_entry(
         if param.min_val == "0" and param.max_val == "1" and param.unit == "":
             continue  # Use binary_sensor instead
         entities.append(FroelingConnectSensor(coordinator, idx))
+
+    notifications = coordinator.notifications
+    for fid in coordinator.facility_ids:
+        entities.append(FroelingLastNotificationSensor(notifications, fid))
+        entities.append(FroelingUnreadNotificationsSensor(notifications, fid))
 
     async_add_entities(entities)
 
@@ -116,3 +131,80 @@ class FroelingConnectSensor(
             ]
         else:
             self._attr_native_value = parameter.value
+
+
+class FroelingNotificationSensorBase(
+    CoordinatorEntity[FroelingNotificationCoordinator], SensorEntity
+):
+    """Base class for notification sensors of a facility."""
+
+    _attr_attribution = ATTRIBUTION
+    _attr_has_entity_name = True
+
+    def __init__(
+        self,
+        coordinator: FroelingNotificationCoordinator,
+        facility_id: int,
+        unique_id_suffix: str,
+    ) -> None:
+        """Initialize a notification sensor."""
+        super().__init__(coordinator)
+        self._facility_id = facility_id
+        self._attr_unique_id = f"{facility_id}_notifications_{unique_id_suffix}"
+        self._attr_device_info = facility_device_info(facility_id)
+
+    def _notifications(self) -> list[NotificationOverview]:
+        """Return the notifications assigned to this facility."""
+        if self.coordinator.data is None:
+            return []
+        return self.coordinator.data.by_facility.get(self._facility_id, [])
+
+
+class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
+    """Sensor showing the subject of the latest notification."""
+
+    _attr_translation_key = "last_notification"
+    _unrecorded_attributes = frozenset({"message"})
+
+    def __init__(
+        self, coordinator: FroelingNotificationCoordinator, facility_id: int
+    ) -> None:
+        """Initialize the last notification sensor."""
+        super().__init__(coordinator, facility_id, "last")
+
+    @property
+    def native_value(self) -> str | None:
+        """Return the (truncated) subject of the latest notification."""
+        note = latest(self._notifications())
+        if note is None or note.subject is None:
+            return None
+        if len(note.subject) > STATE_MAX_LENGTH:
+            return note.subject[: STATE_MAX_LENGTH - 1] + "…"
+        return note.subject
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return attributes of the latest notification."""
+        note = latest(self._notifications())
+        if note is None:
+            return None
+        return notification_attributes(note)
+
+
+class FroelingUnreadNotificationsSensor(FroelingNotificationSensorBase):
+    """Sensor counting unread notifications."""
+
+    _attr_translation_key = "unread_notifications"
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(
+        self, coordinator: FroelingNotificationCoordinator, facility_id: int
+    ) -> None:
+        """Initialize the unread notifications sensor."""
+        super().__init__(coordinator, facility_id, "unread")
+
+    @property
+    def native_value(self) -> int:
+        """Return the number of unread notifications."""
+        return sum(1 for n in self._notifications() if n.unread is True)

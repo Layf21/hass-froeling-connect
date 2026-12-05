@@ -14,6 +14,7 @@ This component is currently in beta. It works for me, but it may be unstable. It
 * Uses persistent token and only reauthenticates when necessary
 * Configuration via UI
 * Completely async
+* Notifications (warnings/faults from Fröling Connect) as entities and events, see below
 
 ### Issues
 
@@ -39,9 +40,49 @@ Most of these do not impact the functionality of the integration.
 - [ ] Disable less popular entities by default
 - [ ] Use `available` property
 - [ ] Optimize api calls: don't fetch disabled components
-- [ ] Implement Code Tests
+- [ ] Implement Code Tests (started: notification tests in `tests/`)
 - [ ] Clean entity and device registry when parameters disappear/change
 - [ ] Comment/Type and clean code
+
+### Notifications
+
+Notifications shown in the Fröling Connect app (e.g. "ash box full") are polled every 5 minutes.
+Each facility device gets these entities:
+
+| Entity | Description |
+|---|---|
+| `sensor.<facility>_last_notification` | Subject of the newest notification. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `message` |
+| `sensor.<facility>_unread_notifications` | Number of unread notifications (diagnostic) |
+| `binary_sensor.<facility>_unread_warning_fault` | On while an unread warning, error or alarm exists |
+| `event.<facility>_notification` | Fires once per new notification. Event types: `info`, `warning`, `error`, `alarm`, `unknown` |
+
+Notes:
+* The API has no "active/resolved" state for notifications, only read/unread. The binary sensor turns off once the
+  notification is marked as read in the Fröling Connect app, not when the cause is fixed.
+* Notifications that already exist when Home Assistant starts do not fire events. Notifications created while
+  Home Assistant was not running are not reported as events.
+
+Example automation:
+
+```yaml
+triggers:
+  - trigger: state
+    entity_id: event.my_facility_notification
+conditions:
+  - condition: template
+    value_template: "{{ trigger.to_state.attributes.event_type in ['warning', 'error', 'alarm'] }}"
+actions:
+  - action: notify.notify
+    data:
+      message: "Fröling: {{ trigger.to_state.attributes.message }}"
+```
+
+### Development
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
 
 > ### DISCLAIMER:
 > I am not responsible for any damage that may arise from using this software.  

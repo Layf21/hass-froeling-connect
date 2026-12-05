@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1001,
+    "subject": "Wartung in 30 Tagen fällig",
+    "unread": false,
+    "notificationDate": "2026-11-01T09:00:00+01:00",
+    "errorId": null,
+    "notificationType": "INFO",
+    "facilityId": 12345,
+    "facilityName": "Testanlage"
+  },
+  {
+    "id": 1002,
+    "subject": "Kesseltemperatur zu niedrig",
+    "unread": false,
+    "notificationDate": "2026-11-10T18:15:00+01:00",
+    "errorId": 7,
+    "notificationType": "ERROR",
+    "facilityId": 12345,
+    "facilityName": "Testanlage"
+  }
+]
