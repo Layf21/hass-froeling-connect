@@ -20,6 +20,7 @@ from .notification_coordinator import (
     FroelingNotificationCoordinator,
     facility_device_info,
     is_problem,
+    latest,
 )
 
 binary_sensor_deviceclass_mapping = {}
@@ -100,7 +101,13 @@ class FroelingConnectBinarySensor(
 class FroelingUnreadProblemBinarySensor(
     CoordinatorEntity[FroelingNotificationCoordinator], BinarySensorEntity
 ):
-    """Binary sensor that is on while an unread warning/fault exists."""
+    """Binary sensor that is on while the latest problem notification is unread.
+
+    Only the latest warning/error/alarm counts, so a backlog of older unread
+    problems does not keep the sensor on, and newer info notifications do not
+    hide an unread problem. The API has no "resolved" state: the sensor turns off
+    once that notification is marked as read (or a newer, read problem arrives).
+    """
 
     _attr_attribution = ATTRIBUTION
     _attr_has_entity_name = True
@@ -118,10 +125,9 @@ class FroelingUnreadProblemBinarySensor(
 
     @property
     def is_on(self) -> bool:
-        """Return True if an unread warning/error/alarm exists."""
+        """Return True if the latest warning/error/alarm is unread."""
         if self.coordinator.data is None:
             return False
-        return any(
-            n.unread is True and is_problem(n)
-            for n in self.coordinator.data.by_facility.get(self._facility_id, [])
-        )
+        notes = self.coordinator.data.by_facility.get(self._facility_id, [])
+        note = latest(n for n in notes if is_problem(n))
+        return note is not None and note.unread is True

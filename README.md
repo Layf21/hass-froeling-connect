@@ -51,14 +51,19 @@ Each facility device gets these entities:
 
 | Entity | Description |
 |---|---|
-| `sensor.<facility>_last_notification` | Subject of the newest notification. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `message` |
+| `sensor.<facility>_last_notification` | Text (body) of the newest notification, falling back to its subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text) |
 | `sensor.<facility>_unread_notifications` | Number of unread notifications (diagnostic) |
-| `binary_sensor.<facility>_unread_warning_fault` | On while an unread warning, error or alarm exists |
-| `event.<facility>_notification` | Fires once per new notification. Event types: `info`, `warning`, `error`, `alarm`, `unknown` |
+| `binary_sensor.<facility>_unread_warning_fault` | On while the newest warning, error or alarm is unread |
+| `event.<facility>_notification` | Fires once per new notification. Event types: `info`, `warning`, `error`, `alarm`, `unknown`. Event data as the sensor attributes |
 
 Notes:
-* The API has no "active/resolved" state for notifications, only read/unread. The binary sensor turns off once the
-  notification is marked as read in the Fröling Connect app, not when the cause is fixed.
+* The API has no "active/resolved" state for notifications, only read/unread. Only the newest warning/error/alarm
+  counts for the binary sensor (older unread ones are ignored). It turns off once that notification is marked as read
+  in the Fröling Connect app, not when the cause is fixed.
+* `severity` and the event type are the API's `notificationType`, lower-cased.
+* The notification text (body) needs one extra request per notification. It is fetched for the newest notification
+  and for new ones (at most 5 per poll). If that request fails, the subject is used and the body is fetched on the
+  next poll, so the sensor state can change from subject to body. Use the event entity to trigger automations.
 * Notifications that already exist when Home Assistant starts do not fire events. Notifications created while
   Home Assistant was not running are not reported as events.
 

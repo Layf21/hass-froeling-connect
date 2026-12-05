@@ -22,11 +22,12 @@ from .coordinator import (
     FroelingConnectDataUpdateCoordinator,
 )
 from .notification_coordinator import (
-    STATE_MAX_LENGTH,
     FroelingNotificationCoordinator,
     facility_device_info,
     latest,
     notification_attributes,
+    notification_text,
+    state_text,
 )
 
 device_class_unit_mapping: dict[str, str] = {
@@ -161,7 +162,7 @@ class FroelingNotificationSensorBase(
 
 
 class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
-    """Sensor showing the subject of the latest notification."""
+    """Sensor showing the text of the latest notification."""
 
     _attr_translation_key = "last_notification"
     _unrecorded_attributes = frozenset({"message"})
@@ -172,15 +173,17 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
         """Initialize the last notification sensor."""
         super().__init__(coordinator, facility_id, "last")
 
+    def _bodies(self) -> dict[int, str]:
+        """Return the known notification bodies."""
+        return self.coordinator.data.bodies if self.coordinator.data else {}
+
     @property
     def native_value(self) -> str | None:
-        """Return the (truncated) subject of the latest notification."""
+        """Return the text (body, else subject) of the latest notification."""
         note = latest(self._notifications())
-        if note is None or note.subject is None:
+        if note is None:
             return None
-        if len(note.subject) > STATE_MAX_LENGTH:
-            return note.subject[: STATE_MAX_LENGTH - 1] + "…"
-        return note.subject
+        return state_text(notification_text(note, self._bodies()))
 
     @property
     def extra_state_attributes(self) -> dict[str, Any] | None:
@@ -188,7 +191,7 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
         note = latest(self._notifications())
         if note is None:
             return None
-        return notification_attributes(note)
+        return notification_attributes(note, self._bodies())
 
 
 class FroelingUnreadNotificationsSensor(FroelingNotificationSensorBase):

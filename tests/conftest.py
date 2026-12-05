@@ -9,7 +9,7 @@ from typing import Any
 from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
-from froeling.datamodels import NotificationOverview
+from froeling.datamodels import NotificationDetails, NotificationOverview
 from homeassistant.const import CONF_LANGUAGE, CONF_PASSWORD, CONF_TOKEN, CONF_USERNAME
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import MockConfigEntry
@@ -31,6 +31,11 @@ def load_json(name: str) -> Any:
 def make_notification(raw: dict[str, Any]) -> NotificationOverview:
     """Build a real NotificationOverview from raw API data."""
     return NotificationOverview(raw, session=MagicMock())
+
+
+def make_details(raw: dict[str, Any]) -> NotificationDetails:
+    """Build real NotificationDetails from raw API data (as the lib does)."""
+    return NotificationDetails._from_dict(raw)
 
 
 def make_notifications(raws: list[dict[str, Any]]) -> list[NotificationOverview]:
@@ -91,6 +96,16 @@ def mock_froeling(
     client.get_notifications = AsyncMock(
         return_value=make_notifications(initial_notifications_raw)
     )
+    # Raw detail payloads per notification id; ids without an entry get details
+    # without body. Tests add entries to `client.details_raw`.
+    client.details_raw = {}
+
+    async def _get_notification(notification_id: int) -> NotificationDetails:
+        return make_details(
+            client.details_raw.get(notification_id, {"id": notification_id})
+        )
+
+    client.get_notification = AsyncMock(side_effect=_get_notification)
 
     with patch(
         "custom_components.froeling_connect.coordinator.Froeling",

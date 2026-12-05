@@ -23,6 +23,11 @@ from .const import DOMAIN, LOGGER
 PROBLEM_TYPES: frozenset[str] = frozenset({"WARNING", "ERROR", "ALARM"})
 STATE_MAX_LENGTH = 255
 
+# Details (body text) are only fetched for the latest notification per facility
+# and for new notifications, at most this many per refresh and within this time.
+MAX_DETAIL_FETCHES = 5
+DETAIL_TIMEOUT = 15
+
 _DATE_MIN = datetime.min.replace(tzinfo=UTC)
 
 
@@ -47,7 +52,27 @@ def latest(notes: Iterable[NotificationOverview]) -> NotificationOverview | None
     return max(notes, key=_sort_key, default=None)
 
 
-def notification_attributes(n: NotificationOverview) -> dict[str, Any]:
+def notification_text(n: NotificationOverview, bodies: dict[int, str]) -> str | None:
+    """Return the body of a notification, falling back to its subject."""
+    body = bodies.get(n.id) if n.id is not None else None
+    if body and body.strip():
+        return body.replace("\r\n", "\n").strip()
+    return n.subject
+
+
+def state_text(text: str | None) -> str | None:
+    """Return text usable as entity state: one line, at most 255 characters."""
+    if text is None:
+        return None
+    text = " ".join(text.split())
+    if len(text) > STATE_MAX_LENGTH:
+        return text[: STATE_MAX_LENGTH - 1] + "…"
+    return text
+
+
+def notification_attributes(
+    n: NotificationOverview, bodies: dict[int, str]
+) -> dict[str, Any]:
     """Return the attributes exposed for a notification."""
     return {
         "notification_id": n.id,
@@ -55,7 +80,8 @@ def notification_attributes(n: NotificationOverview) -> dict[str, Any]:
         "severity": n.type.lower() if n.type else None,
         "timestamp": n.date.isoformat() if n.date else None,
         "unread": n.unread,
-        "message": n.subject,
+        "subject": n.subject,
+        "message": notification_text(n, bodies),
     }
 
 
@@ -74,6 +100,8 @@ class FroelingNotificationData:
     """All assigned notifications per facility, sorted newest first."""
     new_by_facility: dict[int, list[NotificationOverview]]
     """Notifications new since the previous refresh, sorted oldest first."""
+    bodies: dict[int, str]
+    """Body text per notification id, for the notifications whose details are known."""
 
 
 class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotificationData]):
@@ -102,9 +130,14 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
         self._seen_ids: set[int] | None = None
         # Notifications newer than this are reported as new even by the seeding
         # refresh, so nothing is lost if the first fetch(es) after setup fail.
+        # (If the seeding refresh happens during setup, before the event entity
+        # exists, notifications created in those few seconds fire no event.)
         self._started_at = dt_util.utcnow()
         self._generation = 0
         self._dropped_ids: set[int] = set()
+        # Only the body of a notification's details is kept: the details also
+        # contain recipient e-mail addresses and push tokens, which must not leak.
+        self._bodies: dict[int, str | None] = {}
 
     def _facility_for(self, n: NotificationOverview) -> int | None:
         """Return the facility a notification belongs to, or None to drop it."""
@@ -121,6 +154,30 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
         # Seeding refresh: only notifications created after setup are new.
         date = _utc_date(n)
         return date is not None and date > self._started_at
+
+    async def _async_fetch_bodies(self, wanted: list[int]) -> None:
+        """Fetch and cache the body of the given notifications (in this order)."""
+        missing = [nid for nid in dict.fromkeys(wanted) if nid not in self._bodies]
+        if not missing:
+            return
+        try:
+            async with asyncio.timeout(DETAIL_TIMEOUT):
+                for nid in missing[:MAX_DETAIL_FETCHES]:
+                    # The body is optional: any failure except an auth error
+                    # falls back to the subject (and is retried next refresh).
+                    try:
+                        details = await self.froeling.get_notification(nid)
+                        body = details.body if details is not None else None
+                    except AuthenticationError:
+                        raise
+                    except Exception as e:  # noqa: BLE001
+                        LOGGER.debug("Fetching notification %s failed: %r", nid, e)
+                        continue
+                    self._bodies[nid] = body
+        except AuthenticationError as e:
+            raise ConfigEntryAuthFailed from e
+        except TimeoutError:
+            LOGGER.debug("Timeout fetching notification details")
 
     async def _async_update_data(self) -> FroelingNotificationData:
         """Fetch notifications from Froeling API."""
@@ -167,6 +224,18 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
                 (n for n in notes if self._is_new(n)), key=_sort_key
             )
 
+        # New notifications first (newest first, they fire events), then the
+        # latest one per facility (shown by the sensor). Above the per-refresh
+        # limit the oldest new notifications fire with their subject only.
+        wanted: list[int] = []
+        for notes in new_by_facility.values():
+            wanted.extend(n.id for n in reversed(notes))
+        wanted.extend(notes[0].id for notes in by_facility.values() if notes)
+        await self._async_fetch_bodies(wanted)
+        self._bodies = {
+            nid: body for nid, body in self._bodies.items() if nid in current_ids
+        }
+
         self._seen_ids = (self._seen_ids or set()) | current_ids
         self._generation += 1
 
@@ -174,4 +243,5 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
             generation=self._generation,
             by_facility=by_facility,
             new_by_facility=new_by_facility,
+            bodies={nid: body for nid, body in self._bodies.items() if body},
         )
