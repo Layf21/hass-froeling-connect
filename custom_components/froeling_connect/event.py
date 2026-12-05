@@ -12,6 +12,7 @@ from .coordinator import FroelingConnectConfigEntry
 from .notification_coordinator import (
     FroelingNotificationCoordinator,
     facility_device_info,
+    is_connection_lost,
     notification_attributes,
 )
 
@@ -86,7 +87,13 @@ class FroelingNotificationEvent(
             and data.generation != self._last_generation
         ):
             self._last_generation = data.generation
-            new = data.new_by_facility.get(self._facility_id, [])
+            # Connection losses are frequent and never resolved by a notification;
+            # they are exposed by the "last connection loss" sensor instead.
+            new = [
+                n
+                for n in data.new_by_facility.get(self._facility_id, [])
+                if not is_connection_lost(n)
+            ]
             for note in new:
                 self._trigger_event(
                     _event_type(note.type), notification_attributes(note, data.bodies)

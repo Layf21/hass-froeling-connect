@@ -8,7 +8,12 @@ from unittest.mock import MagicMock
 import pytest
 from froeling.exceptions import AuthenticationError, NetworkError
 from homeassistant.config_entries import SOURCE_REAUTH
-from homeassistant.const import EVENT_STATE_CHANGED, STATE_OFF, STATE_ON
+from homeassistant.const import (
+    EVENT_STATE_CHANGED,
+    STATE_OFF,
+    STATE_ON,
+    STATE_UNKNOWN,
+)
 from homeassistant.core import HomeAssistant
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
@@ -370,3 +375,84 @@ async def test_latest_unread_problem_turns_sensor_on_and_read_turns_off(
     )
     await refresh_notifications(hass, init_integration)
     assert hass.states.get(PROBLEM_BINARY_SENSOR).state == STATE_OFF
+
+
+# --- Connection losses (error without error id) -----------------------------
+
+CONNECTION_LOST_SENSOR = "sensor.testanlage_last_connection_loss"
+
+
+def connection_lost_raw(notification_id: int, date: str) -> dict[str, Any]:
+    """Return a "lost connection to the Connect server" notification."""
+    return new_notification_raw(
+        id=notification_id,
+        subject=GENERIC_SUBJECT,
+        notificationType="ERROR",
+        errorId=None,
+        unread=True,
+        notificationDate=date,
+    )
+
+
+async def test_connection_loss_fires_no_event_and_fetches_no_body(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_froeling: MagicMock,
+    initial_notifications_raw: list[dict[str, Any]],
+) -> None:
+    """Connection losses do not fire events and need no detail request."""
+    events = async_capture_events(hass, EVENT_STATE_CHANGED)
+    # New, but not the latest notification (that one gets a body for the sensor).
+    older_loss = connection_lost_raw(4000, "2026-11-05T03:00:00+01:00")
+    set_notifications(mock_froeling, [*initial_notifications_raw, older_loss])
+    mock_froeling.get_notification.reset_mock()
+
+    await refresh_notifications(hass, init_integration)
+
+    assert fired_events(events) == []
+    mock_froeling.get_notification.assert_not_awaited()
+
+
+async def test_connection_loss_does_not_turn_problem_sensor_on(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """A newer unread connection loss neither counts nor hides a read problem."""
+    read_warning = new_notification_raw(
+        id=2000, unread=False, notificationDate="2026-12-01T08:00:00+01:00"
+    )
+    loss = connection_lost_raw(2001, "2026-12-02T03:00:00+01:00")
+    set_notifications(mock_froeling, [read_warning, loss])
+
+    await setup_integration(hass, config_entry)
+
+    assert hass.states.get(PROBLEM_BINARY_SENSOR).state == STATE_OFF
+
+
+async def test_last_connection_loss_sensor(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+    initial_notifications_raw: list[dict[str, Any]],
+) -> None:
+    """The timestamp sensor shows the latest connection loss (in UTC)."""
+    set_notifications(
+        mock_froeling,
+        [
+            *initial_notifications_raw,
+            connection_lost_raw(4000, "2026-12-01T03:00:00+01:00"),
+            connection_lost_raw(4001, "2026-12-02T03:30:00+01:00"),
+        ],
+    )
+
+    await setup_integration(hass, config_entry)
+
+    assert hass.states.get(CONNECTION_LOST_SENSOR).state == "2026-12-02T02:30:00+00:00"
+
+
+async def test_last_connection_loss_sensor_unknown_without_losses(
+    hass: HomeAssistant, init_integration: MockConfigEntry
+) -> None:
+    """Without connection losses the sensor is unknown."""
+    assert hass.states.get(CONNECTION_LOST_SENSOR).state == STATE_UNKNOWN

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from froeling.datamodels import NotificationOverview
@@ -15,6 +16,7 @@ from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import generate_entity_id
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
+from homeassistant.util import dt as dt_util
 
 from .const import ATTRIBUTION, CONF_SEND_CHANGES
 from .coordinator import (
@@ -24,6 +26,7 @@ from .coordinator import (
 from .notification_coordinator import (
     FroelingNotificationCoordinator,
     facility_device_info,
+    is_connection_lost,
     latest,
     notification_attributes,
     notification_text,
@@ -60,6 +63,7 @@ async def async_setup_entry(
     for fid in coordinator.facility_ids:
         entities.append(FroelingLastNotificationSensor(notifications, fid))
         entities.append(FroelingUnreadNotificationsSensor(notifications, fid))
+        entities.append(FroelingLastConnectionLostSensor(notifications, fid))
 
     async_add_entities(entities)
 
@@ -211,3 +215,27 @@ class FroelingUnreadNotificationsSensor(FroelingNotificationSensorBase):
     def native_value(self) -> int:
         """Return the number of unread notifications."""
         return sum(1 for n in self._notifications() if n.unread is True)
+
+
+class FroelingLastConnectionLostSensor(FroelingNotificationSensorBase):
+    """Timestamp of the latest "lost connection to the Connect server" notification.
+
+    Fröling only reports the loss, never the reconnect, so this is a timestamp
+    and not a connectivity state.
+    """
+
+    _attr_translation_key = "last_connection_lost"
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+    _attr_entity_category = EntityCategory.DIAGNOSTIC
+
+    def __init__(
+        self, coordinator: FroelingNotificationCoordinator, facility_id: int
+    ) -> None:
+        """Initialize the last connection loss sensor."""
+        super().__init__(coordinator, facility_id, "last_connection_lost")
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Return when the latest connection loss was reported."""
+        note = latest(n for n in self._notifications() if is_connection_lost(n))
+        return dt_util.as_utc(note.date) if note and note.date else None

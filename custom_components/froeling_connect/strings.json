@@ -52,6 +52,9 @@
       },
       "unread_notifications": {
         "name": "Unread notifications"
+      },
+      "last_connection_lost": {
+        "name": "Last connection loss"
       }
     }
   }

@@ -47,6 +47,9 @@
             },
             "unread_notifications": {
                 "name": "Ungelesene Meldungen"
+            },
+            "last_connection_lost": {
+                "name": "Letzter Verbindungsabbruch"
             }
         }
     }

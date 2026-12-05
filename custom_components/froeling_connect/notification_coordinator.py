@@ -42,9 +42,23 @@ def _sort_key(n: NotificationOverview) -> tuple[bool, datetime, int]:
     return (date is not None, date or _DATE_MIN, n.id or 0)
 
 
+def is_connection_lost(n: NotificationOverview) -> bool:
+    """Return True for "boiler lost connection to the Connect server" notifications.
+
+    These are errors without error id (checked against real data: all 155 code-less
+    errors of a 4-year history were connection losses). Fröling never reports the
+    reconnect, and they occur almost nightly, so they are not treated as problems.
+    """
+    return n.error_id is None and n.type is not None and n.type.upper() == "ERROR"
+
+
 def is_problem(n: NotificationOverview) -> bool:
-    """Return True if the notification is a warning, error or alarm."""
-    return n.type is not None and n.type.upper() in PROBLEM_TYPES
+    """Return True if the notification is a warning, error or alarm (no connection loss)."""
+    return (
+        n.type is not None
+        and n.type.upper() in PROBLEM_TYPES
+        and not is_connection_lost(n)
+    )
 
 
 def latest(notes: Iterable[NotificationOverview]) -> NotificationOverview | None:
@@ -229,7 +243,7 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
         # limit the oldest new notifications fire with their subject only.
         wanted: list[int] = []
         for notes in new_by_facility.values():
-            wanted.extend(n.id for n in reversed(notes))
+            wanted.extend(n.id for n in reversed(notes) if not is_connection_lost(n))
         wanted.extend(notes[0].id for notes in by_facility.values() if notes)
         await self._async_fetch_bodies(wanted)
         self._bodies = {

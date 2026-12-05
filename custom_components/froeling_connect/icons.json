@@ -11,6 +11,9 @@
       },
       "unread_notifications": {
         "default": "mdi:email-alert-outline"
+      },
+      "last_connection_lost": {
+        "default": "mdi:cloud-off-outline"
       }
     }
   }
