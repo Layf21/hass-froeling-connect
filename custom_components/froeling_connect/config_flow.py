@@ -130,10 +130,14 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         await api.login()
         assert api.session.token
 
+        data = {**entry.data, CONF_TOKEN: api.session.token}
+        if entry.state is config_entries.ConfigEntryState.LOADED:
+            # The update listener of the loaded entry reloads it.
+            self.hass.config_entries.async_update_entry(entry, data=data)
+            return self.async_abort(reason="reauth_successful")
+        # Not loaded (e.g. setup failed): there is no update listener.
         return self.async_update_reload_and_abort(
-            entry,
-            data={**entry.data, CONF_TOKEN: api.session.token},
-            reload_even_if_entry_is_unchanged=False,
+            entry, data=data, reload_even_if_entry_is_unchanged=False
         )
 
     async def async_step_reconfigure(
@@ -142,11 +146,13 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle a reconfiguration flow initialized by the user."""
         entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
         if user_input is not None:
-            self.hass.config_entries.async_update_entry(
+            changed = self.hass.config_entries.async_update_entry(
                 entry,
                 data=entry.data | {CONF_SEND_CHANGES: user_input[CONF_SEND_CHANGES]},
             )
-            await self.hass.config_entries.async_reload(entry.entry_id)
+            # A loaded entry is reloaded by its update listener.
+            if changed and entry.state is not config_entries.ConfigEntryState.LOADED:
+                await self.hass.config_entries.async_reload(entry.entry_id)
             return self.async_abort(reason="reconfigure_successful")
 
         return self.async_show_form(

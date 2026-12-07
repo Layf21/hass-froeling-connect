@@ -6,6 +6,7 @@ import asyncio
 from dataclasses import dataclass
 from datetime import timedelta
 import logging
+from typing import Any
 
 from froeling import Component, Facility, Froeling, Parameter
 from froeling.exceptions import AuthenticationError, NetworkError
@@ -18,7 +19,7 @@ from homeassistant.const import (
     CONF_TOKEN,
     CONF_USERNAME,
 )
-from homeassistant.core import HomeAssistant
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
@@ -73,14 +74,37 @@ class FroelingConnectDataUpdateCoordinator(
         self.components: dict[int, dict[str, Component]] = {}
         self.data = FroelingConnectCoordinatorData({})
         self.component_device_info: dict[tuple[int, str], DeviceInfo] = {}
+        # Entry data this coordinator runs with. Changes made elsewhere (reauth,
+        # reconfigure) need a reload, see `needs_reload`.
+        self.entry_data: dict[str, Any] = (
+            dict(self.config_entry.data) if self.config_entry is not None else {}
+        )
+
+    def needs_reload(self, entry: ConfigEntry) -> bool:
+        """Return True if the entry data changed since setup (not by this client)."""
+        return dict(entry.data) != self.entry_data
+
+    @callback
+    def _async_store_token(self, token: str) -> None:
+        """Persist a token the client renewed itself (tokens expire after 12 h)."""
+        LOGGER.debug("Access token renewed")
+        data = {**self.config_entry.data, CONF_TOKEN: token}
+        # Update the snapshot first: the update listener runs immediately and
+        # must not reload for a token this client already uses.
+        self.entry_data = dict(data)
+        self.hass.config_entries.async_update_entry(self.config_entry, data=data)
 
     async def async_setup(self) -> None:
         """Set up the coordinator."""
+        # An expired token (after 12 h) is renewed with the stored credentials
+        # and the request is repeated once, without reloading the integration.
+        # Only if that fails, AuthenticationError starts the reauth flow.
         self.froeling = Froeling(
             username=self.config_entry.data[CONF_USERNAME],
             password=self.config_entry.data[CONF_PASSWORD],
             token=self.config_entry.data[CONF_TOKEN],
-            auto_reauth=False,
+            auto_reauth=True,
+            token_callback=self._async_store_token,
             language=self.config_entry.data[CONF_LANGUAGE],
             logger=LOGGER,
             clientsession=async_create_clientsession(self.hass),

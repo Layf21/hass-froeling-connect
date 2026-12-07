@@ -31,8 +31,13 @@ async def async_setup_entry(
 async def _async_update_listener(
     hass: HomeAssistant, entry: FroelingConnectConfigEntry
 ) -> None:
-    """Apply a changed polling interval without reloading the integration."""
+    """Reload on changed entry data, apply a changed polling interval directly."""
     coordinator = entry.runtime_data
+    if coordinator.needs_reload(entry):
+        # Reauth or reconfigure changed the data (a token renewed by the client
+        # itself does not count, see FroelingConnectDataUpdateCoordinator).
+        hass.config_entries.async_schedule_reload(entry.entry_id)
+        return
     interval = get_scan_interval(entry)
     if coordinator.update_interval == interval:
         return
