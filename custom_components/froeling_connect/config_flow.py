@@ -10,13 +10,27 @@ from froeling.exceptions import AuthenticationError, NetworkError
 import voluptuous as vol
 
 from homeassistant import config_entries
-from homeassistant.const import CONF_LANGUAGE, CONF_PASSWORD, CONF_TOKEN, CONF_USERNAME
-from homeassistant.core import HomeAssistant
+from homeassistant.const import (
+    CONF_LANGUAGE,
+    CONF_PASSWORD,
+    CONF_SCAN_INTERVAL,
+    CONF_TOKEN,
+    CONF_USERNAME,
+    UnitOfTime,
+)
+from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers import selector
 from homeassistant.helpers.aiohttp_client import async_create_clientsession
 
-from .const import CONF_SEND_CHANGES, DOMAIN, LOGGER
-from .coordinator import FroelingConnectConfigEntry
+from .const import (
+    CONF_SEND_CHANGES,
+    DOMAIN,
+    LOGGER,
+    MAX_SCAN_INTERVAL,
+    MIN_SCAN_INTERVAL,
+)
+from .coordinator import FroelingConnectConfigEntry, get_scan_interval
 
 STEP_USER_DATA_SCHEMA = vol.Schema(
     {
@@ -61,6 +75,14 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     VERSION = 1
     MINOR_VERSION = 0
+
+    @staticmethod
+    @callback
+    def async_get_options_flow(
+        config_entry: config_entries.ConfigEntry,
+    ) -> FroelingConnectOptionsFlow:
+        """Return the options flow."""
+        return FroelingConnectOptionsFlow()
 
     async def async_step_user(
         self, user_input: dict[str, Any] | None = None
@@ -108,10 +130,14 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         await api.login()
         assert api.session.token
 
+        data = {**entry.data, CONF_TOKEN: api.session.token}
+        if entry.state is config_entries.ConfigEntryState.LOADED:
+            # The update listener of the loaded entry reloads it.
+            self.hass.config_entries.async_update_entry(entry, data=data)
+            return self.async_abort(reason="reauth_successful")
+        # Not loaded (e.g. setup failed): there is no update listener.
         return self.async_update_reload_and_abort(
-            entry,
-            data={**entry.data, CONF_TOKEN: api.session.token},
-            reload_even_if_entry_is_unchanged=False,
+            entry, data=data, reload_even_if_entry_is_unchanged=False
         )
 
     async def async_step_reconfigure(
@@ -120,11 +146,13 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         """Handle a reconfiguration flow initialized by the user."""
         entry = self.hass.config_entries.async_get_entry(self.context["entry_id"])
         if user_input is not None:
-            self.hass.config_entries.async_update_entry(
+            changed = self.hass.config_entries.async_update_entry(
                 entry,
                 data=entry.data | {CONF_SEND_CHANGES: user_input[CONF_SEND_CHANGES]},
             )
-            await self.hass.config_entries.async_reload(entry.entry_id)
+            # A loaded entry is reloaded by its update listener.
+            if changed and entry.state is not config_entries.ConfigEntryState.LOADED:
+                await self.hass.config_entries.async_reload(entry.entry_id)
             return self.async_abort(reason="reconfigure_successful")
 
         return self.async_show_form(
@@ -134,6 +162,42 @@ class ConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     vol.Required(
                         CONF_SEND_CHANGES, default=entry.data[CONF_SEND_CHANGES]
                     ): bool
+                }
+            ),
+        )
+
+
+class FroelingConnectOptionsFlow(config_entries.OptionsFlow):
+    """Handle the options of Fröling Connect (polling interval)."""
+
+    async def async_step_init(
+        self, user_input: dict[str, Any] | None = None
+    ) -> config_entries.ConfigFlowResult:
+        """Manage the options."""
+        if user_input is not None:
+            return self.async_create_entry(
+                data={CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL])}
+            )
+
+        # Looked up by id (works with and without the `config_entry` property
+        # that OptionsFlow has since Home Assistant 2024.11).
+        entry = self.hass.config_entries.async_get_entry(self.handler)
+        current = int(get_scan_interval(entry).total_seconds())
+        return self.async_show_form(
+            step_id="init",
+            data_schema=vol.Schema(
+                {
+                    vol.Required(
+                        CONF_SCAN_INTERVAL, default=current
+                    ): selector.NumberSelector(
+                        selector.NumberSelectorConfig(
+                            min=MIN_SCAN_INTERVAL,
+                            max=MAX_SCAN_INTERVAL,
+                            step=1,
+                            unit_of_measurement=UnitOfTime.SECONDS,
+                            mode=selector.NumberSelectorMode.BOX,
+                        )
+                    )
                 }
             ),
         )

@@ -12,7 +12,7 @@ This component is currently in beta. It works for me, but it may be unstable. It
 * Groups entities into devices
 * Compatible with all Fröling components (in theory)
 * Uses persistent token and only reauthenticates when necessary
-* Configuration via UI
+* Configuration via UI, adjustable polling interval
 * Completely async
 
 ### Issues
@@ -60,4 +60,11 @@ Most of these do not impact the functionality of the integration.
    **NOTE:** If _Fröling Connect_ does not appear, hard refresh the browser (ctrl+F5) and search again
 9. Enter your email, password & language when prompted.
 10. Click _SUBMIT_
+
+### Polling interval
+
+The measured values are polled every 30 seconds by default. To change this, open the integration and click
+_CONFIGURE_ (allowed: 30–600 seconds). The new interval applies immediately, without reloading the integration.
+For a log or pellet boiler 60–120 seconds are usually sufficient and halve or quarter the number of API requests
+(one request per component and poll).
 

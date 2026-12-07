@@ -1,7 +1,9 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "reauth_successful": "Re-authentication was successful",
+            "reconfigure_successful": "Re-configuration was successful"
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -15,6 +17,19 @@
                     "language": "Language",
                     "password": "Password",
                     "username": "Email"
+                }
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Fröling Connect",
+                "data": {
+                    "scan_interval": "Polling interval"
+                },
+                "data_description": {
+                    "scan_interval": "How often the measured values are fetched from Fröling Connect. Allowed: 30–600 seconds."
                 }
             }
         }
