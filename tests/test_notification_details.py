@@ -22,7 +22,10 @@ from pytest_homeassistant_custom_component.common import (
 
 from custom_components.froeling_connect.notification_coordinator import (
     MAX_DETAIL_FETCHES,
+    RECENT_NOTIFICATIONS,
+    parse_description,
 )
+from custom_components.froeling_connect.sensor import FroelingLastNotificationSensor
 
 from .conftest import new_notification_raw, setup_integration
 from .test_notifications import (
@@ -66,13 +69,13 @@ def details_raw(notification_id: int, body: str | None) -> dict[str, Any]:
 
 def generic_raw(notification_id: int = 1003, **overrides: Any) -> dict[str, Any]:
     """Return a notification with the generic subject Fröling uses for errors."""
-    return new_notification_raw(
-        id=notification_id,
-        subject=GENERIC_SUBJECT,
-        notificationType="ERROR",
-        errorId=179,
-        **overrides,
-    )
+    defaults = {
+        "id": notification_id,
+        "subject": GENERIC_SUBJECT,
+        "notificationType": "ERROR",
+        "errorId": 179,
+    }
+    return new_notification_raw(**(defaults | overrides))
 
 
 # --- Body as text ----------------------------------------------------------
@@ -270,12 +273,12 @@ async def test_details_fetched_once_per_notification(
     mock_froeling.get_notification.assert_awaited_once_with(1003)
 
 
-async def test_startup_fetches_details_only_for_latest(
+async def test_startup_fetches_details_only_for_recent(
     hass: HomeAssistant,
     config_entry: MockConfigEntry,
     mock_froeling: MagicMock,
 ) -> None:
-    """With a large backlog, setup fetches only the latest notification's details."""
+    """With a large backlog, setup fetches only the recent notifications' details."""
     backlog = [
         generic_raw(2000 + i, notificationDate=f"2026-10-{i + 1:02d}T08:00:00+01:00")
         for i in range(20)
@@ -284,7 +287,14 @@ async def test_startup_fetches_details_only_for_latest(
 
     await setup_integration(hass, config_entry)
 
-    mock_froeling.get_notification.assert_awaited_once_with(2019)
+    fetched = [c.args[0] for c in mock_froeling.get_notification.await_args_list]
+    assert fetched == [2019 - i for i in range(RECENT_NOTIFICATIONS)]
+
+    # Cached: further refreshes fetch nothing again.
+    mock_froeling.get_notification.reset_mock()
+    await refresh_notifications(hass, config_entry)
+    await refresh_notifications(hass, config_entry)
+    mock_froeling.get_notification.assert_not_awaited()
 
 
 async def test_detail_fetches_per_refresh_are_capped(
@@ -493,3 +503,194 @@ async def test_last_notification_unknown_with_only_connection_losses(
     await setup_integration(hass, config_entry)
 
     assert hass.states.get(LAST_SENSOR).state == STATE_UNKNOWN
+
+
+# --- Recent notifications attribute ----------------------------------------
+
+
+def body_with_description(description: str) -> str:
+    """Return a body in the format Fröling sends."""
+    return (
+        "Heizung Schlegel (100000001)\r\n"
+        "Fehler-ID: 173\r\n"
+        f"Beschreibung: {description}\r\n"
+        "Datum: 05.12.2026 07:44"
+    )
+
+
+def test_parse_description() -> None:
+    """The description is the text between "Beschreibung:" and "Datum:"."""
+    assert (
+        parse_description(body_with_description("Aschebox voll,\r\n bitte entleeren"))
+        == "Aschebox voll, bitte entleeren"
+    )
+    assert parse_description("Description: Ash box full Date: 05.12.2026") == (
+        "Ash box full"
+    )
+    assert parse_description("Aschebox voll") is None
+    assert parse_description("Beschreibung:  Datum: x") is None
+    assert parse_description("") is None
+    assert parse_description(None) is None
+
+
+async def test_recent_notifications_attribute(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """The 5 newest notifications without connection losses, newest first."""
+    raws = [
+        new_notification_raw(
+            id=5000 + i,
+            subject=f"Betreff {i}",
+            notificationType="WARNING" if i % 2 else "ERROR",
+            errorId=100 + i,
+            unread=i % 2 == 0,
+            notificationDate=f"2026-12-0{i + 1}T08:00:00+01:00",
+        )
+        for i in range(7)
+    ]
+    # Newest of all, but a connection loss: not listed, not fetched.
+    raws.append(connection_lost_raw(4000, "2026-12-09T03:00:00+01:00"))
+    for i in range(7):
+        mock_froeling.details_raw[5000 + i] = details_raw(
+            5000 + i, body_with_description(f"Beschreibung {i}")
+        )
+    set_notifications(mock_froeling, raws)
+
+    await setup_integration(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert recent == [
+        {
+            "id": 5000 + i,
+            "timestamp": f"2026-12-0{i + 1}T08:00:00+01:00",
+            "severity": "warning" if i % 2 else "error",
+            "code": 100 + i,
+            "subject": f"Betreff {i}",
+            "description": f"Beschreibung {i}",
+            "unread": i % 2 == 0,
+        }
+        for i in range(6, 1, -1)
+    ]
+    fetched = {c.args[0] for c in mock_froeling.get_notification.await_args_list}
+    assert fetched == {5002, 5003, 5004, 5005, 5006}
+
+
+async def test_recent_notifications_unread_updates_without_fetch(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """Read state comes from the overview: changing it needs no detail request."""
+    raw = generic_raw(unread=True)
+    mock_froeling.details_raw[1003] = details_raw(1003, body_with_description("X"))
+    set_notifications(mock_froeling, [raw])
+    await setup_integration(hass, config_entry)
+    mock_froeling.get_notification.reset_mock()
+
+    set_notifications(mock_froeling, [raw | {"unread": False}])
+    await refresh_notifications(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert recent[0]["unread"] is False
+    assert recent[0]["description"] == "X"
+    mock_froeling.get_notification.assert_not_awaited()
+
+
+async def test_recent_notifications_description_from_same_code(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """Without own body, the description of the same code is used, else None."""
+    older = generic_raw(1001, errorId=173, notificationDate="2026-12-01T08:00:00+01:00")
+    newer = generic_raw(1002, errorId=173, notificationDate="2026-12-02T08:00:00+01:00")
+    other = generic_raw(1003, errorId=179, notificationDate="2026-12-03T08:00:00+01:00")
+    mock_froeling.details_raw[1001] = details_raw(
+        1001, body_with_description("Aschebox voll, bitte entleeren")
+    )
+    failing = {1002, 1003}
+    fetch = mock_froeling.get_notification.side_effect
+
+    async def _get_notification(notification_id: int) -> Any:
+        if notification_id in failing:
+            raise NetworkError("boom", 500, "", "")
+        return await fetch(notification_id)
+
+    mock_froeling.get_notification.side_effect = _get_notification
+    set_notifications(mock_froeling, [older, newer, other])
+
+    await setup_integration(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert [(r["id"], r["description"]) for r in recent] == [
+        (1003, None),
+        (1002, "Aschebox voll, bitte entleeren"),
+        (1001, "Aschebox voll, bitte entleeren"),
+    ]
+
+    # Failed fetches are retried on the next refresh.
+    failing.clear()
+    mock_froeling.details_raw[1003] = details_raw(
+        1003, body_with_description("Aschebox zu lange offen")
+    )
+    await refresh_notifications(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert recent[0]["description"] == "Aschebox zu lange offen"
+
+
+async def test_recent_notifications_body_without_description(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """A body without "Beschreibung:" gives no description, not the whole text."""
+    mock_froeling.details_raw[1003] = details_raw(1003, BODY)
+    set_notifications(mock_froeling, [generic_raw()])
+
+    await setup_integration(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert recent[0]["description"] is None
+    assert recent[0]["subject"] == GENERIC_SUBJECT
+
+
+async def test_recent_notifications_not_recorded() -> None:
+    """The list is not written to the recorder (state history)."""
+    unrecorded = FroelingLastNotificationSensor._unrecorded_attributes
+    assert "recent_notifications" in unrecorded
+    assert "message" in unrecorded
+
+
+async def test_recent_notifications_fallback_uses_newest_text_of_code(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """If a code's text changed, the fallback uses the newest known text."""
+    raws = []
+    for nid, day in ((1001, 1), (1002, 2), (1003, 3)):
+        raws.append(
+            generic_raw(
+                nid, errorId=173, notificationDate=f"2026-12-0{day}T08:00:00+01:00"
+            )
+        )
+        mock_froeling.details_raw[nid] = details_raw(
+            nid, body_with_description(f"Text {nid}")
+        )
+    fetch = mock_froeling.get_notification.side_effect
+
+    async def _get_notification(notification_id: int) -> Any:
+        if notification_id == 1003:
+            raise NetworkError("boom", 500, "", "")
+        return await fetch(notification_id)
+
+    mock_froeling.get_notification.side_effect = _get_notification
+    set_notifications(mock_froeling, raws)
+
+    await setup_integration(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert [r["description"] for r in recent] == ["Text 1002", "Text 1002", "Text 1001"]

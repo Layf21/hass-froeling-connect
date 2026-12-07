@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -23,10 +24,17 @@ from .const import DOMAIN, LOGGER
 PROBLEM_TYPES: frozenset[str] = frozenset({"WARNING", "ERROR", "ALARM"})
 STATE_MAX_LENGTH = 255
 
-# Details (body text) are only fetched for the latest notification per facility
+# Details (body text) are only fetched for the recent notifications per facility
 # and for new notifications, at most this many per refresh and within this time.
 MAX_DETAIL_FETCHES = 5
 DETAIL_TIMEOUT = 15
+
+# Number of notifications listed in the "recent_notifications" attribute.
+RECENT_NOTIFICATIONS = 5
+
+_DESCRIPTION_RE = re.compile(
+    r"(?:Beschreibung|Description):\s*(.*?)\s+(?:Datum|Date):", re.DOTALL
+)
 
 _DATE_MIN = datetime.min.replace(tzinfo=UTC)
 
@@ -69,6 +77,58 @@ def latest(notes: Iterable[NotificationOverview]) -> NotificationOverview | None
 def latest_shown(notes: Iterable[NotificationOverview]) -> NotificationOverview | None:
     """Return the newest notification that is not a connection loss."""
     return latest(n for n in notes if not is_connection_lost(n))
+
+
+def recent_shown(
+    notes: Iterable[NotificationOverview], limit: int = RECENT_NOTIFICATIONS
+) -> list[NotificationOverview]:
+    """Return the newest notifications that are no connection loss, newest first."""
+    shown = [n for n in notes if not is_connection_lost(n)]
+    return sorted(shown, key=_sort_key, reverse=True)[:limit]
+
+
+def parse_description(body: str | None) -> str | None:
+    """Return the description text of a notification body, or None."""
+    if not body:
+        return None
+    match = _DESCRIPTION_RE.search(body)
+    if match is None:
+        return None
+    text = " ".join(match.group(1).split())
+    return text or None
+
+
+def recent_notifications(
+    notes: list[NotificationOverview], bodies: dict[int, str]
+) -> list[dict[str, Any]]:
+    """Return the recent notifications (no connection losses) as attribute list.
+
+    The description is taken from the notification's own body. While that is not
+    fetched yet, the description of another notification with the same error
+    code is used (it is the same text for every occurrence of a code).
+    """
+    by_code: dict[int, str] = {}
+    for n in sorted(notes, key=_sort_key):  # oldest first: newest text wins
+        text = parse_description(bodies.get(n.id)) if n.id is not None else None
+        if n.error_id is not None and text is not None:
+            by_code[n.error_id] = text
+    result: list[dict[str, Any]] = []
+    for n in recent_shown(notes):
+        description = parse_description(bodies.get(n.id)) if n.id is not None else None
+        if description is None and n.error_id is not None:
+            description = by_code.get(n.error_id)
+        result.append(
+            {
+                "id": n.id,
+                "timestamp": n.date.isoformat() if n.date else None,
+                "severity": n.type.lower() if n.type else None,
+                "code": n.error_id,
+                "subject": n.subject,
+                "description": description,
+                "unread": n.unread,
+            }
+        )
+    return result
 
 
 def notification_text(n: NotificationOverview, bodies: dict[int, str]) -> str | None:
@@ -244,14 +304,15 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
             )
 
         # New notifications first (newest first, they fire events), then the
-        # latest one per facility (shown by the sensor). Above the per-refresh
-        # limit the oldest new notifications fire with their subject only.
+        # recent ones per facility, newest first (the latest is the sensor state).
+        # Bodies are cached, so each notification is fetched only once. Above
+        # the per-refresh limit the rest is fetched on the next refreshes; the
+        # oldest new notifications then fire with their subject only.
         wanted: list[int] = []
         for notes in new_by_facility.values():
             wanted.extend(n.id for n in reversed(notes) if not is_connection_lost(n))
         for notes in by_facility.values():
-            if (shown := latest_shown(notes)) is not None:
-                wanted.append(shown.id)
+            wanted.extend(n.id for n in recent_shown(notes))
         await self._async_fetch_bodies(wanted)
         self._bodies = {
             nid: body for nid, body in self._bodies.items() if nid in current_ids

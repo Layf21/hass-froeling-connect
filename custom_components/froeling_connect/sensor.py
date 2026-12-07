@@ -31,6 +31,7 @@ from .notification_coordinator import (
     latest_shown,
     notification_attributes,
     notification_text,
+    recent_notifications,
     state_text,
 )
 
@@ -174,7 +175,7 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
     """
 
     _attr_translation_key = "last_notification"
-    _unrecorded_attributes = frozenset({"message"})
+    _unrecorded_attributes = frozenset({"message", "recent_notifications"})
 
     def __init__(
         self, coordinator: FroelingNotificationCoordinator, facility_id: int
@@ -200,7 +201,11 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
         note = latest_shown(self._notifications())
         if note is None:
             return None
-        return notification_attributes(note, self._bodies())
+        bodies = self._bodies()
+        return {
+            **notification_attributes(note, bodies),
+            "recent_notifications": recent_notifications(self._notifications(), bodies),
+        }
 
 
 class FroelingUnreadNotificationsSensor(FroelingNotificationSensorBase):
