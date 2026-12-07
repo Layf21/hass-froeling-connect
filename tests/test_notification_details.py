@@ -20,6 +20,7 @@ from pytest_homeassistant_custom_component.common import (
     async_capture_events,
 )
 
+from custom_components.froeling_connect.event import FroelingNotificationEvent
 from custom_components.froeling_connect.notification_coordinator import (
     MAX_DETAIL_FETCHES,
     RECENT_NOTIFICATIONS,
@@ -569,6 +570,7 @@ async def test_recent_notifications_attribute(
             "code": 100 + i,
             "subject": f"Betreff {i}",
             "description": f"Beschreibung {i}",
+            "solutions": [],
             "unread": i % 2 == 0,
         }
         for i in range(6, 1, -1)
@@ -694,3 +696,119 @@ async def test_recent_notifications_fallback_uses_newest_text_of_code(
 
     recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
     assert [r["description"] for r in recent] == ["Text 1002", "Text 1002", "Text 1001"]
+
+
+# --- Causes and solutions (errorSolutions) ----------------------------------
+
+SOLUTIONS_RAW = [
+    {
+        "errorReason": "Die Aschebox ist voll",
+        "errorSolution": "Bitte den Aschebehälter entleeren",
+    },
+    {
+        "errorReason": "Die Ascheschnecke hat\r\n blockiert",
+        "errorSolution": "  Kanal prüfen ",
+    },
+    {
+        "errorReason": "Hinweis: Kessel abkühlen lassen",
+        "errorSolution": "",
+    },
+    {"errorReason": " ", "errorSolution": None},
+]
+SOLUTIONS = [
+    {
+        "reason": "Die Aschebox ist voll",
+        "solution": "Bitte den Aschebehälter entleeren",
+    },
+    {"reason": "Die Ascheschnecke hat blockiert", "solution": "Kanal prüfen"},
+    {"reason": "Hinweis: Kessel abkühlen lassen", "solution": None},
+]
+
+
+def details_with_solutions(notification_id: int) -> dict[str, Any]:
+    """Return details with causes and solutions like the API sends them."""
+    return details_raw(notification_id, body_with_description("Aschebox voll")) | {
+        "errorSolutions": SOLUTIONS_RAW
+    }
+
+
+async def test_solutions_on_last_notification_and_recent_list(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """Causes and solutions are cleaned up and shown on the sensor."""
+    mock_froeling.details_raw[1003] = details_with_solutions(1003)
+    set_notifications(mock_froeling, [generic_raw()])
+
+    await setup_integration(hass, config_entry)
+
+    state = hass.states.get(LAST_SENSOR)
+    assert state.attributes["solutions"] == SOLUTIONS
+    assert state.attributes["recent_notifications"][0]["solutions"] == SOLUTIONS
+
+
+async def test_solutions_in_event_payload(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_froeling: MagicMock,
+    initial_notifications_raw: list[dict[str, Any]],
+) -> None:
+    """A new notification fires with its causes and solutions."""
+    events = async_capture_events(hass, EVENT_STATE_CHANGED)
+    mock_froeling.details_raw[1003] = details_with_solutions(1003)
+    set_notifications(mock_froeling, [*initial_notifications_raw, generic_raw()])
+
+    await refresh_notifications(hass, init_integration)
+
+    fired = fired_events(events)
+    assert len(fired) == 1
+    assert fired[0]["solutions"] == SOLUTIONS
+
+
+async def test_solutions_empty_without_details(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """Without errorSolutions (or before the details are known) the list is empty."""
+    mock_froeling.details_raw[1003] = details_raw(1003, BODY)
+    mock_froeling.details_raw[1004] = details_with_solutions(1004)
+    newer = generic_raw(1004, notificationDate="2026-12-03T08:00:00+01:00")
+
+    async def _get_notification(notification_id: int) -> Any:
+        if notification_id == 1004:
+            raise NetworkError("boom", 500, "", "")
+        return await fetch(notification_id)
+
+    fetch = mock_froeling.get_notification.side_effect
+    mock_froeling.get_notification.side_effect = _get_notification
+    set_notifications(mock_froeling, [generic_raw(), newer])
+
+    await setup_integration(hass, config_entry)
+
+    recent = hass.states.get(LAST_SENSOR).attributes["recent_notifications"]
+    assert [(r["id"], r["solutions"]) for r in recent] == [(1004, []), (1003, [])]
+
+
+async def test_solutions_fetched_once(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    mock_froeling: MagicMock,
+) -> None:
+    """Solutions come with the cached details: no extra or repeated requests."""
+    mock_froeling.details_raw[1003] = details_with_solutions(1003)
+    set_notifications(mock_froeling, [generic_raw()])
+    await setup_integration(hass, config_entry)
+    mock_froeling.get_notification.reset_mock()
+
+    await refresh_notifications(hass, config_entry)
+
+    mock_froeling.get_notification.assert_not_awaited()
+    assert hass.states.get(LAST_SENSOR).attributes["solutions"] == SOLUTIONS
+
+
+def test_solutions_not_recorded() -> None:
+    """Causes and solutions are not written to the recorder."""
+    assert "solutions" in FroelingLastNotificationSensor._unrecorded_attributes
+    assert "solutions" in FroelingNotificationEvent._unrecorded_attributes

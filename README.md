@@ -51,7 +51,7 @@ Each facility device gets these entities:
 
 | Entity | Description |
 |---|---|
-| `sensor.<facility>_last_notification` | Text (body) of the newest notification, falling back to its subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text), `recent_notifications` (the 5 newest notifications without connection losses, newest first: `id`, `timestamp`, `severity`, `code`, `subject`, `description`, `unread`) |
+| `sensor.<facility>_last_notification` | Text (body) of the newest notification, falling back to its subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text), `solutions` (possible causes and solutions from Fröling: list of `reason`, `solution`), `recent_notifications` (the 5 newest notifications without connection losses, newest first: `id`, `timestamp`, `severity`, `code`, `subject`, `description`, `solutions`, `unread`) |
 | `sensor.<facility>_unread_notifications` | Number of unread notifications (diagnostic) |
 | `binary_sensor.<facility>_unread_warning_fault` | On while the newest warning, error or alarm is unread |
 | `sensor.<facility>_last_connection_loss` | Time of the latest "boiler lost connection to the Connect server" notification (diagnostic) |
@@ -69,7 +69,7 @@ Notes:
 * The notification text (body) needs one extra request per notification. It is fetched once for the 5 newest
   notifications and for new ones (at most 5 per poll), then cached. If that request fails, the subject is used and the body is fetched on the
   next poll, so the sensor state can change from subject to body. Use the event entity to trigger automations.
-* `message` and `recent_notifications` are not stored in the recorder (state history). The `description` is the
+* `message`, `solutions` and `recent_notifications` are not stored in the recorder (state history). The `description` is the
   text after "Beschreibung:" in the body; while a body is not fetched yet, the text of the same error code is used.
 * Notifications that already exist when Home Assistant starts do not fire events. Notifications created while
   Home Assistant was not running are not reported as events.

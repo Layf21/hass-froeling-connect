@@ -52,7 +52,7 @@ class FroelingNotificationEvent(
     _attr_translation_key = "notification"
     _attr_event_types = EVENT_TYPES
     # The full notification text can be long; keep it out of the recorder.
-    _unrecorded_attributes = frozenset({"message"})
+    _unrecorded_attributes = frozenset({"message", "solutions"})
 
     def __init__(
         self, coordinator: FroelingNotificationCoordinator, facility_id: int
@@ -96,7 +96,8 @@ class FroelingNotificationEvent(
             ]
             for note in new:
                 self._trigger_event(
-                    _event_type(note.type), notification_attributes(note, data.bodies)
+                    _event_type(note.type),
+                    notification_attributes(note, data.bodies, data.solutions),
                 )
                 self.async_write_ha_state()
             if new:

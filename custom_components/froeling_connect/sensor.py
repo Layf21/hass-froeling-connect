@@ -175,7 +175,7 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
     """
 
     _attr_translation_key = "last_notification"
-    _unrecorded_attributes = frozenset({"message", "recent_notifications"})
+    _unrecorded_attributes = frozenset({"message", "solutions", "recent_notifications"})
 
     def __init__(
         self, coordinator: FroelingNotificationCoordinator, facility_id: int
@@ -202,9 +202,12 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
         if note is None:
             return None
         bodies = self._bodies()
+        solutions = self.coordinator.data.solutions if self.coordinator.data else {}
         return {
-            **notification_attributes(note, bodies),
-            "recent_notifications": recent_notifications(self._notifications(), bodies),
+            **notification_attributes(note, bodies, solutions),
+            "recent_notifications": recent_notifications(
+                self._notifications(), bodies, solutions
+            ),
         }
 
 
