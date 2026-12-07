@@ -18,5 +18,18 @@
                 }
             }
         }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Fröling Connect",
+                "data": {
+                    "scan_interval": "Abfrageintervall"
+                },
+                "data_description": {
+                    "scan_interval": "Wie oft die Messwerte von Fröling Connect abgerufen werden. Erlaubt: 30–600 Sekunden."
+                }
+            }
+        }
     }
 }

@@ -11,7 +11,13 @@ from froeling import Component, Facility, Froeling, Parameter
 from froeling.exceptions import AuthenticationError, NetworkError
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_LANGUAGE, CONF_PASSWORD, CONF_TOKEN, CONF_USERNAME
+from homeassistant.const import (
+    CONF_LANGUAGE,
+    CONF_PASSWORD,
+    CONF_SCAN_INTERVAL,
+    CONF_TOKEN,
+    CONF_USERNAME,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers import device_registry as dr
@@ -19,9 +25,24 @@ from homeassistant.helpers.aiohttp_client import async_create_clientsession
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import DOMAIN, LOGGER
+from .const import (
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+    LOGGER,
+    MAX_SCAN_INTERVAL,
+    MIN_SCAN_INTERVAL,
+)
 
 type FroelingConnectConfigEntry = ConfigEntry[FroelingConnectDataUpdateCoordinator]
+
+
+def get_scan_interval(entry: ConfigEntry) -> timedelta:
+    """Return the configured polling interval, clamped to the allowed range."""
+    try:
+        seconds = int(entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL))
+    except (TypeError, ValueError):
+        seconds = DEFAULT_SCAN_INTERVAL
+    return timedelta(seconds=min(max(seconds, MIN_SCAN_INTERVAL), MAX_SCAN_INTERVAL))
 
 
 @dataclass
@@ -45,10 +66,10 @@ class FroelingConnectDataUpdateCoordinator(
             hass,
             LOGGER,
             name=name,
-            update_interval=timedelta(seconds=60),
+            update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
         )
-
-        self.update_interval = timedelta(seconds=30)
+        if self.config_entry is not None:
+            self.update_interval = get_scan_interval(self.config_entry)
         self.components: dict[int, dict[str, Component]] = {}
         self.data = FroelingConnectCoordinatorData({})
         self.component_device_info: dict[tuple[int, str], DeviceInfo] = {}

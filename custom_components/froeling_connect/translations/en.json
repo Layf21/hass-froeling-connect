@@ -18,5 +18,18 @@
                 }
             }
         }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Fröling Connect",
+                "data": {
+                    "scan_interval": "Polling interval"
+                },
+                "data_description": {
+                    "scan_interval": "How often the measured values are fetched from Fröling Connect. Allowed: 30–600 seconds."
+                }
+            }
+        }
     }
 }
