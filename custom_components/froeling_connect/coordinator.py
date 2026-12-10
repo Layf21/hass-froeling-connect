@@ -20,6 +20,7 @@ from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import DOMAIN, LOGGER
+from .notification_coordinator import FroelingNotificationCoordinator
 
 type FroelingConnectConfigEntry = ConfigEntry[FroelingConnectDataUpdateCoordinator]
 
@@ -38,6 +39,7 @@ class FroelingConnectDataUpdateCoordinator(
 
     config_entry: FroelingConnectConfigEntry
     froeling: Froeling
+    notifications: FroelingNotificationCoordinator
 
     def __init__(self, hass: HomeAssistant, name: str) -> None:
         """Initialize the Froeling Connect coordinator."""
@@ -52,6 +54,7 @@ class FroelingConnectDataUpdateCoordinator(
         self.components: dict[int, dict[str, Component]] = {}
         self.data = FroelingConnectCoordinatorData({})
         self.component_device_info: dict[tuple[int, str], DeviceInfo] = {}
+        self.facility_ids: list[int] = []
 
     async def async_setup(self) -> None:
         """Set up the coordinator."""
@@ -69,6 +72,7 @@ class FroelingConnectDataUpdateCoordinator(
             facilities: list[Facility] = await self.froeling.get_facilities()
             for facility in facilities:
                 self._register_facility_device_info(facility)
+                self.facility_ids.append(facility.facility_id)
                 components = await facility.get_components()
                 for component in components:
                     if component:
@@ -82,6 +86,11 @@ class FroelingConnectDataUpdateCoordinator(
 
         await self.async_config_entry_first_refresh()
         self._check_unregistered_parameters()
+
+        self.notifications = FroelingNotificationCoordinator(
+            self.hass, self.config_entry, self.froeling, self.facility_ids
+        )
+        await self.notifications.async_refresh()
 
     async def _async_update_data(self) -> FroelingConnectCoordinatorData:
         """Fetch data from Froeling API."""

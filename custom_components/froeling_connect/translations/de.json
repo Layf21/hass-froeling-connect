@@ -18,5 +18,42 @@
                 }
             }
         }
+    },
+    "entity": {
+        "binary_sensor": {
+            "unread_problem": {
+                "name": "Ungelesene Warnung/Störung"
+            }
+        },
+        "event": {
+            "notification": {
+                "name": "Meldung",
+                "state_attributes": {
+                    "event_type": {
+                        "state": {
+                            "info": "Info",
+                            "warning": "Warnung",
+                            "error": "Fehler",
+                            "alarm": "Alarm",
+                            "unknown": "Unbekannt"
+                        }
+                    }
+                }
+            }
+        },
+        "sensor": {
+            "last_notification": {
+                "name": "Letzte Meldung"
+            },
+            "last_problem": {
+                "name": "Letzte Warnung/Störung"
+            },
+            "unread_notifications": {
+                "name": "Ungelesene Meldungen"
+            },
+            "last_connection_lost": {
+                "name": "Letzter Verbindungsabbruch"
+            }
+        }
     }
 }
