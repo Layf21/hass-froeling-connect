@@ -50,6 +50,9 @@
       "last_notification": {
         "name": "Last notification"
       },
+      "last_problem": {
+        "name": "Last warning/fault"
+      },
       "unread_notifications": {
         "name": "Unread notifications"
       },

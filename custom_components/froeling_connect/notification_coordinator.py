@@ -79,6 +79,13 @@ def latest_shown(notes: Iterable[NotificationOverview]) -> NotificationOverview 
     return latest(n for n in notes if not is_connection_lost(n))
 
 
+def latest_problem(
+    notes: Iterable[NotificationOverview],
+) -> NotificationOverview | None:
+    """Return the newest warning, error or alarm (no connection loss)."""
+    return latest(n for n in notes if is_problem(n))
+
+
 def recent_shown(
     notes: Iterable[NotificationOverview], limit: int = RECENT_NOTIFICATIONS
 ) -> list[NotificationOverview]:
@@ -330,15 +337,21 @@ class FroelingNotificationCoordinator(DataUpdateCoordinator[FroelingNotification
             )
 
         # New notifications first (newest first, they fire events), then the
-        # recent ones per facility, newest first (the latest is the sensor state).
+        # sensor states per facility (latest notification and latest problem),
+        # then the other recent ones, newest first.
         # Bodies are cached, so each notification is fetched only once. Above
         # the per-refresh limit the rest is fetched on the next refreshes; the
         # oldest new notifications then fire with their subject only.
         wanted: list[int] = []
         for notes in new_by_facility.values():
             wanted.extend(n.id for n in reversed(notes) if not is_connection_lost(n))
-        for notes in by_facility.values():
-            wanted.extend(n.id for n in recent_shown(notes))
+        recent = {fid: recent_shown(notes) for fid, notes in by_facility.items()}
+        for fid, notes in by_facility.items():
+            wanted.extend(n.id for n in recent[fid][:1])
+            if (problem := latest_problem(notes)) is not None:
+                wanted.append(problem.id)
+        for shown in recent.values():
+            wanted.extend(n.id for n in shown[1:])
         await self._async_fetch_bodies(wanted)
         self._bodies = {
             nid: body for nid, body in self._bodies.items() if nid in current_ids

@@ -45,6 +45,9 @@
             "last_notification": {
                 "name": "Letzte Meldung"
             },
+            "last_problem": {
+                "name": "Letzte Warnung/Störung"
+            },
             "unread_notifications": {
                 "name": "Ungelesene Meldungen"
             },

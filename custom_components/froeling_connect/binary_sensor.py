@@ -19,8 +19,7 @@ from .coordinator import (
 from .notification_coordinator import (
     FroelingNotificationCoordinator,
     facility_device_info,
-    is_problem,
-    latest,
+    latest_problem,
 )
 
 binary_sensor_deviceclass_mapping = {}
@@ -129,5 +128,5 @@ class FroelingUnreadProblemBinarySensor(
         if self.coordinator.data is None:
             return False
         notes = self.coordinator.data.by_facility.get(self._facility_id, [])
-        note = latest(n for n in notes if is_problem(n))
+        note = latest_problem(notes)
         return note is not None and note.unread is True

@@ -28,6 +28,7 @@ from .notification_coordinator import (
     facility_device_info,
     is_connection_lost,
     latest,
+    latest_problem,
     latest_shown,
     notification_attributes,
     notification_text,
@@ -64,6 +65,7 @@ async def async_setup_entry(
     notifications = coordinator.notifications
     for fid in coordinator.facility_ids:
         entities.append(FroelingLastNotificationSensor(notifications, fid))
+        entities.append(FroelingLastProblemSensor(notifications, fid))
         entities.append(FroelingUnreadNotificationsSensor(notifications, fid))
         entities.append(FroelingLastConnectionLostSensor(notifications, fid))
 
@@ -209,6 +211,45 @@ class FroelingLastNotificationSensor(FroelingNotificationSensorBase):
                 self._notifications(), bodies, solutions
             ),
         }
+
+
+class FroelingLastProblemSensor(FroelingNotificationSensorBase):
+    """Sensor showing the text of the latest warning, error or alarm.
+
+    Unlike the last notification sensor, later info notifications do not replace
+    it. Connection losses are skipped as well. The API has no "resolved" state,
+    so the sensor keeps showing the latest problem until a newer one arrives.
+    """
+
+    _attr_translation_key = "last_problem"
+    _unrecorded_attributes = frozenset({"message", "solutions"})
+
+    def __init__(
+        self, coordinator: FroelingNotificationCoordinator, facility_id: int
+    ) -> None:
+        """Initialize the last problem sensor."""
+        super().__init__(coordinator, facility_id, "last_problem")
+
+    def _bodies(self) -> dict[int, str]:
+        """Return the known notification bodies."""
+        return self.coordinator.data.bodies if self.coordinator.data else {}
+
+    @property
+    def native_value(self) -> str | None:
+        """Return the text (body, else subject) of the latest problem."""
+        note = latest_problem(self._notifications())
+        if note is None:
+            return None
+        return state_text(notification_text(note, self._bodies()))
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any] | None:
+        """Return attributes of the latest problem."""
+        note = latest_problem(self._notifications())
+        if note is None:
+            return None
+        solutions = self.coordinator.data.solutions if self.coordinator.data else {}
+        return notification_attributes(note, self._bodies(), solutions)
 
 
 class FroelingUnreadNotificationsSensor(FroelingNotificationSensorBase):

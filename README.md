@@ -52,6 +52,7 @@ Each facility device gets these entities:
 | Entity | Description |
 |---|---|
 | `sensor.<facility>_last_notification` | Text (body) of the newest notification, falling back to its subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text), `solutions` (possible causes and solutions from Fröling: list of `reason`, `solution`), `recent_notifications` (the 5 newest notifications without connection losses, newest first: `id`, `timestamp`, `severity`, `code`, `subject`, `description`, `solutions`, `unread`) |
+| `sensor.<facility>_last_warning_fault` | Text of the newest warning, error or alarm, so later info notifications do not hide it. Attributes as the last notification sensor, without `recent_notifications` |
 | `sensor.<facility>_unread_notifications` | Number of unread notifications (diagnostic) |
 | `binary_sensor.<facility>_unread_warning_fault` | On while the newest warning, error or alarm is unread |
 | `sensor.<facility>_last_connection_loss` | Time of the latest "boiler lost connection to the Connect server" notification (diagnostic) |
@@ -61,13 +62,14 @@ Notes:
 * The API has no "active/resolved" state for notifications, only read/unread. Only the newest warning/error/alarm
   counts for the binary sensor (older unread ones are ignored). It turns off once that notification is marked as read
   in the Fröling Connect app, not when the cause is fixed.
+  Likewise, the last warning/fault sensor keeps showing the newest problem until a newer one arrives.
 * `severity` and the event type are the API's `notificationType`, lower-cased.
 * "Lost connection to the Connect server" notifications (errors without error id) happen almost nightly and are
   never followed by a "reconnected" notification. They fire no event, are not shown as last notification and do
   not affect the binary sensor; see the
   `last_connection_loss` sensor instead.
 * The notification text (body) needs one extra request per notification. It is fetched once for the 5 newest
-  notifications and for new ones (at most 5 per poll), then cached. If that request fails, the subject is used and the body is fetched on the
+  notifications, the newest warning/fault and new ones (at most 5 per poll), then cached. If that request fails, the subject is used and the body is fetched on the
   next poll, so the sensor state can change from subject to body. Use the event entity to trigger automations.
 * `message`, `solutions` and `recent_notifications` are not stored in the recorder (state history). The `description` is the
   text after "Beschreibung:" in the body; while a body is not fetched yet, the text of the same error code is used.

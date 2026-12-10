@@ -9,6 +9,9 @@
       "last_notification": {
         "default": "mdi:message-alert-outline"
       },
+      "last_problem": {
+        "default": "mdi:alert-circle-outline"
+      },
       "unread_notifications": {
         "default": "mdi:email-alert-outline"
       },
