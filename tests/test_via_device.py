@@ -126,13 +126,19 @@ async def test_components_are_linked_to_facility(hass: HomeAssistant) -> None:
 async def test_no_deprecated_via_device(
     hass: HomeAssistant, caplog: pytest.LogCaptureFixture
 ) -> None:
-    """Setting up the entities does not use the deprecated via_device."""
+    """Setting up the entities uses no deprecated device registry API.
+
+    This covers ``via_device`` and, from Home Assistant 2026.12, unpacking a
+    ``DeviceInfo`` or using it as a mapping.
+    """
     await setup(hass, make_entry(hass))
 
     sensors = hass.states.async_entity_ids("sensor")
     for cid in COMPONENT_IDS:
         assert f"sensor.{FACILITY_ID}_component_{cid}_temp_{cid}" in sensors
     assert "via_device" not in caplog.text
+    assert "DeviceInfo" not in caplog.text
+    assert "Detected that custom integration" not in caplog.text
 
 
 @pytest.mark.usefixtures("mock_froeling")
@@ -142,8 +148,10 @@ async def test_device_info_has_no_via_device(hass: HomeAssistant) -> None:
     await setup(hass, entry)
 
     for info in entry.runtime_data.component_device_info.values():
-        assert "via_device" not in info
-        assert "via_device_id" not in info
+        fields = info.as_dict() if hasattr(info, "as_dict") else dict(info)
+        assert fields["identifiers"]
+        assert "via_device" not in fields
+        assert "via_device_id" not in fields
 
 
 @pytest.mark.usefixtures("mock_froeling")
