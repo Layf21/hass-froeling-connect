@@ -129,7 +129,9 @@ async def test_no_deprecated_via_device(
     """Setting up the entities does not use the deprecated via_device."""
     await setup(hass, make_entry(hass))
 
-    assert len(hass.states.async_entity_ids("sensor")) == len(COMPONENT_IDS)
+    sensors = hass.states.async_entity_ids("sensor")
+    for cid in COMPONENT_IDS:
+        assert f"sensor.{FACILITY_ID}_component_{cid}_temp_{cid}" in sensors
     assert "via_device" not in caplog.text
 
 
