@@ -16,4 +16,13 @@ updates:
   - package-ecosystem: uv
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: froeling-connect  # bumped manually together with manifest.json
+    groups:
+      dev:
+        patterns: ["*"]
+    commit-message:
+      prefix: deps
