@@ -6,6 +6,7 @@ import asyncio
 from dataclasses import dataclass
 from datetime import timedelta
 import logging
+from typing import Any
 
 from froeling import Component, Facility, Froeling, Parameter
 from froeling.exceptions import AuthenticationError, NetworkError
@@ -71,13 +72,15 @@ class FroelingConnectDataUpdateCoordinator(
         try:
             facilities: list[Facility] = await self.froeling.get_facilities()
             for facility in facilities:
-                self._register_facility_device_info(facility)
+                facility_device_id = self._register_facility_device_info(facility)
                 components = await facility.get_components()
                 for component in components:
                     if component:
                         self.component_device_info[
                             (component.facility_id, component.component_id)
-                        ] = self._get_component_device_info(component)
+                        ] = self._register_component_device(
+                            component, facility_device_id
+                        )
                 component_dict = {c.component_id: c for c in components if c}
                 self.components[facility.facility_id] = component_dict
         except AuthenticationError as e:
@@ -106,10 +109,11 @@ class FroelingConnectDataUpdateCoordinator(
         except NetworkError as e:
             raise UpdateFailed(repr(e)) from e
 
-    def _register_facility_device_info(self, facility: Facility) -> None:
+    def _register_facility_device_info(self, facility: Facility) -> str:
+        """Register the facility device and return its device id."""
         device_registry = dr.async_get(self.hass)
 
-        device_registry.async_get_or_create(
+        device = device_registry.async_get_or_create(
             config_entry_id=self.config_entry.entry_id,
             identifiers={(DOMAIN, "facility", facility.facility_id)},
             name=facility.name,
@@ -118,19 +122,45 @@ class FroelingConnectDataUpdateCoordinator(
             # model_id=facility.facility_id, # Only sometimes breaks?
             serial_number=str(facility.equipment_number),
         )
+        return device.id
 
-    def _get_component_device_info(self, component: Component) -> DeviceInfo:
-        return DeviceInfo(
-            identifiers={
+    def _register_component_device(
+        self, component: Component, facility_device_id: str
+    ) -> DeviceInfo:
+        """Register a component device below its facility device.
+
+        The link is set with ``via_device_id`` through ``async_update_device``,
+        which every supported Home Assistant version accepts. ``via_device`` in
+        the device info is deprecated, and ``via_device_id`` in the device info
+        is only accepted from Home Assistant 2026.8.
+
+        The fields are kept as a plain dict and passed to the registry and to
+        ``DeviceInfo`` separately: ``DeviceInfo`` is a dataclass from Home
+        Assistant 2026.12 and unpacking it is deprecated there, while older
+        versions have no ``as_dict()``.
+        """
+        fields = self._component_device_fields(component)
+        device_registry = dr.async_get(self.hass)
+        device = device_registry.async_get_or_create(
+            config_entry_id=self.config_entry.entry_id, **fields
+        )
+        if device.via_device_id != facility_device_id:
+            device_registry.async_update_device(
+                device.id, via_device_id=facility_device_id
+            )
+        return DeviceInfo(**fields)
+
+    def _component_device_fields(self, component: Component) -> dict[str, Any]:
+        return {
+            "identifiers": {
                 (DOMAIN, "component", component.facility_id, component.component_id)
             },
-            name=component.display_name,
-            manufacturer="Fröling",
-            model=component.type,
-            # model_id=component.sub_type,
-            serial_number=component.component_id,
-            via_device=(DOMAIN, "facility", component.facility_id),
-        )
+            "name": component.display_name,
+            "manufacturer": "Fröling",
+            "model": component.type,
+            # "model_id": component.sub_type,
+            "serial_number": component.component_id,
+        }
 
     def _check_unregistered_parameters(self) -> None:
         """Detect and log parameters not covered by this component."""
