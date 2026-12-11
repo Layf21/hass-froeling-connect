@@ -21,6 +21,9 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .const import DOMAIN, LOGGER
 
+REQUEST_DELAY = 0.5
+"""Seconds to wait between component requests (rate limit)."""
+
 type FroelingConnectConfigEntry = ConfigEntry[FroelingConnectDataUpdateCoordinator]
 
 
@@ -92,7 +95,7 @@ class FroelingConnectDataUpdateCoordinator(
                     for component in components.values():
                         parameters = await component.update()
                         LOGGER.debug("Pulling %s", component.display_name)
-                        await asyncio.sleep(0.5)  # Ratelimit
+                        await asyncio.sleep(REQUEST_DELAY)
                         for parameter in parameters.values():
                             parameters_out[
                                 (fid, component.component_id, parameter.id)
@@ -132,38 +135,36 @@ class FroelingConnectDataUpdateCoordinator(
     def _check_unregistered_parameters(self) -> None:
         """Detect and log parameters not covered by this component."""
 
+        def is_boolean(param: Parameter) -> bool:
+            return param.min_val == "0" and param.max_val == "1" and param.unit == ""
+
         def filter_sensor(param: Parameter) -> bool:
-            if (
-                param.parameter_type not in ("NumValueObject", "StringValueObject")
-                or param.editable
-            ):
-                return False
-            if param.min_val == "0" and param.max_val == "1" and param.unit == "":
-                return False
-            return True
+            return (
+                param.parameter_type in ("NumValueObject", "StringValueObject")
+                and not param.editable
+                and not is_boolean(param)
+            )
 
         def filter_binary_sensor(param: Parameter) -> bool:
-            if param.parameter_type != "NumValueObject" or param.editable:
-                return False
-            if param.min_val == "0" and param.max_val == "1" and param.unit == "":
-                return True
-            return False
+            return (
+                param.parameter_type == "NumValueObject"
+                and not param.editable
+                and is_boolean(param)
+            )
 
         def filter_number(param: Parameter) -> bool:
-            if param.parameter_type != "NumValueObject" or not param.editable:
-                return False
-            if param.min_val == "0" and param.max_val == "1" and param.unit == "":
-                return False
-            return True
+            return (
+                param.parameter_type == "NumValueObject"
+                and bool(param.editable)
+                and not is_boolean(param)
+            )
 
         def filter_select(param: Parameter) -> bool:
-            if (
-                param.parameter_type != "StringValueObject"
-                or not param.editable
-                or not param.string_list_key_values
-            ):
-                return False
-            return True
+            return (
+                param.parameter_type == "StringValueObject"
+                and bool(param.editable)
+                and bool(param.string_list_key_values)
+            )
 
         for (_, cid, _), p in self.data.parameters.items():
             sensor = filter_sensor(p)
