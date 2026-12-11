@@ -60,6 +60,11 @@ async def test_setup_and_unload(
     assert mock_config_entry.state is ConfigEntryState.NOT_LOADED
 
 
+# Time window states depend on the current time.
+FROZEN_TIME = "2026-01-07 12:00:00-08:00"  # Wednesday noon in the test time zone
+
+
+@pytest.mark.freeze_time(FROZEN_TIME)
 @pytest.mark.parametrize(
     "platform",
     [Platform.BINARY_SENSOR, Platform.NUMBER, Platform.SELECT, Platform.SENSOR],
@@ -78,6 +83,7 @@ async def test_entities(
     await snapshot_platform(hass, entity_registry, snapshot, mock_config_entry.entry_id)
 
 
+@pytest.mark.freeze_time(FROZEN_TIME)
 async def test_entity_states(
     hass: HomeAssistant,
     mock_config_entry: MockConfigEntry,

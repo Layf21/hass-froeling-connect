@@ -7,7 +7,7 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTemperature, UnitOfTime
+from homeassistant.const import StrEnum, UnitOfTemperature, UnitOfTime
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.entity import generate_entity_id
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -19,7 +19,9 @@ from .coordinator import (
     FroelingConnectDataUpdateCoordinator,
 )
 
-device_class_unit_mapping: dict[str, str] = {
+device_class_unit_mapping: dict[
+    str, tuple[SensorDeviceClass | None, StrEnum | None]
+] = {
     "°C": (SensorDeviceClass.TEMPERATURE, UnitOfTemperature.CELSIUS),
     "°F": (SensorDeviceClass.TEMPERATURE, UnitOfTemperature.FAHRENHEIT),
     "h": (SensorDeviceClass.DURATION, UnitOfTime.HOURS),
@@ -90,6 +92,10 @@ class FroelingConnectSensor(
             self._attr_state_class = SensorStateClass.MEASUREMENT
         elif parameter.parameter_type == "StringValueObject":
             self._attr_device_class = SensorDeviceClass.ENUM
+            if parameter.string_list_key_values is None:
+                raise ValueError(
+                    "Parameter of type StringValueObject must have string_list_key_values"
+                )
             self._attr_options = list(parameter.string_list_key_values.values())
 
         self._attr_device_info = self.coordinator.component_device_info[

@@ -1,0 +1,17 @@
+set_timewindows:
+  target:
+    entity:
+      integration: froeling_connect
+      domain: binary_sensor
+  fields:
+    timewindows:
+      required: true
+      example: |
+        monday:
+          - start_hour: 6
+            start_minute: 0
+            end_hour: 20
+            end_minute: 0
+        saturday: []
+      selector:
+        object:

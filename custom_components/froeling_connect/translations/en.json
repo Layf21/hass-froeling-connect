@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Device is already configured"
+            "already_configured": "Device is already configured",
+            "reconfigure_successful": "Re-configuration was successful"
         },
         "error": {
             "cannot_connect": "Failed to connect",
@@ -15,6 +16,23 @@
                     "language": "Language",
                     "password": "Password",
                     "username": "Email"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "send_changes": "Send changes"
+                }
+            }
+        }
+    },
+    "services": {
+        "set_timewindows": {
+            "name": "Set time windows",
+            "description": "Sets the time windows of a Fröling component. Weekdays that are left out keep their current time windows.",
+            "fields": {
+                "timewindows": {
+                    "name": "Time windows",
+                    "description": "Phases per weekday, in the same format as the timewindows attribute of the time window binary sensor."
                 }
             }
         }

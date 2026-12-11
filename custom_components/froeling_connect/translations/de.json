@@ -1,7 +1,8 @@
 {
     "config": {
         "abort": {
-            "already_configured": "Gerät ist bereits konfiguriert"
+            "already_configured": "Gerät ist bereits konfiguriert",
+            "reconfigure_successful": "Die Neukonfiguration war erfolgreich"
         },
         "error": {
             "cannot_connect": "Fehler beim Verbinden",
@@ -15,6 +16,23 @@
                     "language": "Sprache",
                     "password": "Passwort",
                     "username": "Email"
+                }
+            },
+            "reconfigure": {
+                "data": {
+                    "send_changes": "Änderungen senden"
+                }
+            }
+        }
+    },
+    "services": {
+        "set_timewindows": {
+            "name": "Zeitfenster setzen",
+            "description": "Setzt die Zeitfenster einer Fröling-Komponente. Nicht angegebene Wochentage behalten ihre aktuellen Zeitfenster.",
+            "fields": {
+                "timewindows": {
+                    "name": "Zeitfenster",
+                    "description": "Phasen pro Wochentag, im selben Format wie das timewindows-Attribut des Zeitfenster-Binärsensors."
                 }
             }
         }
