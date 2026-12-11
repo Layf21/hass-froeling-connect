@@ -1,0 +1,2948 @@
+{
+  "user": {
+    "active": true,
+    "boesch": false,
+    "facilityCount": 2,
+    "lang": "de",
+    "permissions": [],
+    "pictureUrl": "https://connect-api.froeling.com/connect/v1.0/resources/service/user/1000/picture",
+    "role": "USER",
+    "temperatureUnit": "Celsius",
+    "trueRole": "USER",
+    "userData": {
+      "address": {
+        "street": "Example Street 1",
+        "zip": "1234",
+        "city": "Example City",
+        "country": "AT"
+      },
+      "createdOn": "2020-01-01T00:00:00.000Z",
+      "email": "user@example.com",
+      "firstname": "Max",
+      "salutation": "MR",
+      "surname": "Mustermann",
+      "userId": 1000
+    },
+    "viewConfig": {
+      "facilitiesListView": "grid",
+      "serviceFacilitiesListView": "list",
+      "componentStartView": "component",
+      "facilitiesDashboardDefaultMode": "all",
+      "serviceFacilitiesDashboardDefaultMode": "all"
+    }
+  },
+  "notifications": [
+    {
+      "errorId": 179,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 900,
+      "notificationDate": "2026-11-30T07:21:23.760Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 179,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 899,
+      "notificationDate": "2026-11-20T16:23:42.530Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 179,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 898,
+      "notificationDate": "2026-10-21T17:48:11.153Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 897,
+      "notificationDate": "2026-10-16T06:58:10.967Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 896,
+      "notificationDate": "2026-10-13T12:35:51.310Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 895,
+      "notificationDate": "2026-10-12T12:12:51.953Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 894,
+      "notificationDate": "2026-10-02T06:51:01.067Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 893,
+      "notificationDate": "2026-09-23T11:01:07.867Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 892,
+      "notificationDate": "2026-09-18T14:14:12.427Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 891,
+      "notificationDate": "2026-09-09T15:06:53.107Z",
+      "notificationType": "INFO",
+      "subject": "Information Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2002,
+      "facilityName": "Facility 2",
+      "id": 890,
+      "notificationDate": "2026-08-22T12:54:45.770Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 2 (100000002)",
+      "unread": true
+    },
+    {
+      "errorId": 11,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 889,
+      "notificationDate": "2026-02-18T06:46:50.247Z",
+      "notificationType": "ALARM",
+      "subject": "Alarm Facility 1 (100000001)",
+      "unread": false
+    },
+    {
+      "errorId": 230,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 888,
+      "notificationDate": "2026-02-16T13:40:18.587Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 121,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 887,
+      "notificationDate": "2026-02-16T13:32:57.373Z",
+      "notificationType": "ALARM",
+      "subject": "Alarm Facility 1 (100000001)",
+      "unread": false
+    },
+    {
+      "errorId": 177,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 886,
+      "notificationDate": "2026-02-16T12:33:17.097Z",
+      "notificationType": "ALARM",
+      "subject": "Alarm Facility 1 (100000001)",
+      "unread": false
+    },
+    {
+      "errorId": 13,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 885,
+      "notificationDate": "2026-01-27T12:42:03.067Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 12,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 884,
+      "notificationDate": "2026-01-27T12:42:03.053Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 121,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 883,
+      "notificationDate": "2026-01-25T14:40:21.130Z",
+      "notificationType": "WARNING",
+      "subject": "Warnung Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 173,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 882,
+      "notificationDate": "2026-01-24T10:40:23.973Z",
+      "notificationType": "WARNING",
+      "subject": "Warnung Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 145,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 881,
+      "notificationDate": "2026-01-21T14:20:14.600Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 1 (100000001)",
+      "unread": true
+    },
+    {
+      "errorId": 144,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 880,
+      "notificationDate": "2026-01-12T06:50:21.790Z",
+      "notificationType": "ALARM",
+      "subject": "Alarm Facility 1 (100000001)",
+      "unread": false
+    },
+    {
+      "errorId": 109,
+      "facilityId": 2002,
+      "facilityName": "Facility 2",
+      "id": 879,
+      "notificationDate": "2025-03-28T10:08:51.050Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 2 (100000002)",
+      "unread": true
+    },
+    {
+      "errorId": null,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 878,
+      "notificationDate": "2024-10-27T08:26:45.083Z",
+      "notificationType": "WARNING",
+      "subject": "Warnung Facility 1 (100000001)",
+      "unread": false
+    },
+    {
+      "errorId": 0,
+      "facilityId": 2002,
+      "facilityName": "Facility 2",
+      "id": 877,
+      "notificationDate": "2024-07-23T03:03:21.130Z",
+      "notificationType": "ERROR",
+      "subject": "Fehler Facility 2 (100000002)",
+      "unread": false
+    },
+    {
+      "errorId": 396,
+      "facilityId": 2001,
+      "facilityName": "Facility 1",
+      "id": 876,
+      "notificationDate": "2024-04-18T11:52:56.927Z",
+      "notificationType": "WARNING",
+      "subject": "Warnung Facility 1 (100000001)",
+      "unread": true
+    }
+  ],
+  "facilities": {
+    "2001": {
+      "facility": {
+        "facilityId": 2001,
+        "equipmentNumber": "100000001",
+        "status": "OK",
+        "name": "Facility 1",
+        "address": null,
+        "owner": "Max Mustermann",
+        "role": "OWNER",
+        "favorite": false,
+        "allowMessages": true,
+        "subscribedNotifications": true,
+        "pictureUrl": "https://connect-api.froeling.com/connect/v1.0/resources/service/user/1000/facility/2001/picture",
+        "facilityGeneration": "GEN_3200",
+        "protocol3200Info": {
+          "hoursSinceLastMaintenance": "2951",
+          "operationHours": "5680",
+          "active": true,
+          "productType": "T4e 230-250",
+          "status": "OK"
+        }
+      },
+      "component_list": [
+        {
+          "dtoType": "componentListing",
+          "componentId": "1_100",
+          "componentNumber": 1,
+          "displayCategory": "Boiler",
+          "displayName": "Boiler",
+          "standardName": "Boiler",
+          "subType": "WOODCHIP",
+          "type": "BOILER"
+        },
+        {
+          "dtoType": "componentListing",
+          "componentId": "300_3100",
+          "componentNumber": 1,
+          "displayCategory": "Heating circuit",
+          "displayName": "Heating circuit 01",
+          "standardName": "Heating Circuit 01",
+          "subType": "OUT_TEMP_CRTL",
+          "type": "CIRCUIT"
+        },
+        {
+          "dtoType": "componentListing",
+          "componentId": "300_3110",
+          "componentNumber": 2,
+          "displayCategory": "Heating circuit",
+          "displayName": "Heating circuit 02",
+          "standardName": "Heating Circuit 02",
+          "subType": "OUT_TEMP_CRTL",
+          "type": "CIRCUIT"
+        },
+        {
+          "dtoType": "componentListing",
+          "componentId": "200_2100",
+          "componentNumber": 1,
+          "displayCategory": "DHW tank",
+          "displayName": "DHW tank 01",
+          "standardName": "DHW tank 01",
+          "type": "DHW"
+        },
+        {
+          "dtoType": "componentListing",
+          "componentId": "400_4100",
+          "componentNumber": 1,
+          "displayCategory": "Buffer tank",
+          "displayName": "Buffer tank 01",
+          "standardName": "Buffer tank 01",
+          "subType": "NEW_GENERATION",
+          "type": "BUFFER_TANK"
+        }
+      ],
+      "components": {
+        "1_100": {
+          "componentId": "1_100",
+          "displayName": "Boiler",
+          "displayCategory": "Boiler",
+          "componentNumber": 1,
+          "type": "BOILER",
+          "subType": "WOODCHIP",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=boiler&isFlueGasTempAfterCond=false&flueGasTemp=156%C2%B0C&flueGasTempAfterCondenser=-&fanControl=79%25&resOxygenContent=8.5%25&boilerTemp=77%C2%B0C&state=true&pumpControl=69%25&isPumpActive=true&componentVariant=woodchip&returnFlowTemp=62%C2%B0C&isReturnFlowTempAvailable=true",
+            "pictureParams": {
+              "boilerTemp": {
+                "displayName": "Boiler temperature",
+                "editable": false,
+                "id": "3_0",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "boilerTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "77"
+              },
+              "flueGasTemp": {
+                "displayName": "Flue gas temperature",
+                "editable": false,
+                "id": "3_1",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "flueGasTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "156"
+              },
+              "fanControl": {
+                "displayName": "ID fan control",
+                "editable": false,
+                "id": "3_15",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "fanControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "79"
+              },
+              "resOxygenContent": {
+                "displayName": "Residual oxygen content",
+                "editable": false,
+                "id": "3_3",
+                "maxVal": "3200.0",
+                "minVal": "-3200.0",
+                "name": "resOxygenContent",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "8.5"
+              },
+              "returnFlowTemp": {
+                "displayName": "Return sensor",
+                "editable": false,
+                "id": "3_156",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "returnFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "62"
+              },
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling",
+                  "89": "Awaiting shutdown (SH)",
+                  "90": "Cleaning (SH)"
+                },
+                "unit": "",
+                "value": "3"
+              },
+              "bufferPumpControl": {
+                "displayName": "Buffer tank pump control",
+                "editable": false,
+                "id": "3_140",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "69"
+              }
+            },
+            "infoParams": {
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling",
+                  "89": "Awaiting shutdown (SH)",
+                  "90": "Cleaning (SH)"
+                },
+                "unit": "",
+                "value": "3"
+              },
+              "operationHours": {
+                "displayName": "Operation hours",
+                "editable": false,
+                "id": "70_98",
+                "maxVal": "65535",
+                "minVal": "0",
+                "name": "operationHours",
+                "parameterType": "NumValueObject",
+                "unit": "h",
+                "value": "5680"
+              },
+              "hoursSinceLastMaintenance": {
+                "displayName": "Hours since last maintenance",
+                "editable": false,
+                "id": "3_213",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "hoursSinceLastMaintenance",
+                "parameterType": "NumValueObject",
+                "unit": "h",
+                "value": "2951"
+              }
+            },
+            "configParams": {
+              "mode2": {
+                "displayName": "Boiler status",
+                "editable": true,
+                "id": "100011_9963",
+                "maxVal": "2",
+                "minVal": "0",
+                "name": "mode2",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "Continuous load",
+                  "1": "Domestic hot water",
+                  "2": "Automatic"
+                },
+                "unit": "",
+                "value": "2"
+              },
+              "boilerOn": {
+                "displayName": "Boiler ON",
+                "editable": true,
+                "id": "995_9887",
+                "maxVal": "1",
+                "minVal": "-1",
+                "name": "boilerOn",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "Boiler ON",
+                  "1": "Boiler OFF"
+                },
+                "unit": "",
+                "value": "0"
+              },
+              "remoteOn": {
+                "displayName": "Remote control via connect possible",
+                "editable": true,
+                "id": "8_1085",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "remoteOn",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "NO",
+                  "1": "YES"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "ignitionWhenBufferTempBelow": {
+                "displayName": "Ignition when buffer temperature below",
+                "editable": false,
+                "id": "CAL_B_1",
+                "maxVal": "0",
+                "minVal": "0",
+                "name": "ignitionWhenBufferTempBelow",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "60.0"
+              },
+              "ignitionConfigured": {
+                "displayName": "Ignition configured",
+                "editable": false,
+                "id": "INL_B_1",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "ignitionConfigured",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "0"
+              }
+            }
+          },
+          "timeWindowsView": [],
+          "stateView": [
+            {
+              "displayName": "Boiler temperature",
+              "editable": false,
+              "id": "3_0",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "boilerTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "77"
+            },
+            {
+              "displayName": "Flue gas temperature",
+              "editable": false,
+              "id": "3_1",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "flueGasTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "156"
+            },
+            {
+              "displayName": "ID fan control",
+              "editable": false,
+              "id": "3_15",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "fanControl",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "79"
+            },
+            {
+              "displayName": "Residual oxygen content",
+              "editable": false,
+              "id": "3_3",
+              "maxVal": "3200.0",
+              "minVal": "-3200.0",
+              "name": "resOxygenContent",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "8.5"
+            },
+            {
+              "displayName": "Air flap control",
+              "editable": false,
+              "id": "3_16",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "primaryAir",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "100"
+            },
+            {
+              "displayName": "Return sensor",
+              "editable": false,
+              "id": "3_156",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "returnFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "62"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Boiler temperature setpoint",
+              "editable": true,
+              "id": "7_28",
+              "maxVal": "90",
+              "minVal": "60",
+              "name": "boilerSetTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "80"
+            }
+          ],
+          "standardName": "Boiler"
+        },
+        "300_3100": {
+          "componentId": "300_3100",
+          "displayName": "Heating circuit 01",
+          "displayCategory": "Heating circuit",
+          "componentNumber": 1,
+          "type": "CIRCUIT",
+          "subType": "OUT_TEMP_CRTL",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=circuit&outAirTemp=4%C2%B0C&actualFlowTemp=46%C2%B0C&roomTemp=-&isRoomSensorAvailable=false&pumpControl=1&isPumpActive=true",
+            "pictureParams": {
+              "actualFlowTemp": {
+                "displayName": "Actual flow temperature",
+                "editable": false,
+                "id": "3_21",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "actualFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "46"
+              },
+              "outAirTemp": {
+                "displayName": "Outside air temperature",
+                "editable": false,
+                "id": "3_4",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "outAirTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "4"
+              },
+              "circuitPumpControl": {
+                "displayName": "Heating circuit pump",
+                "editable": false,
+                "id": "17_0",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "circuitPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "1"
+              }
+            },
+            "infoParams": {
+              "setFlowTemp": {
+                "displayName": "Flow temperature setpoint",
+                "editable": false,
+                "id": "3_22",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "setFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "46"
+              }
+            },
+            "configParams": {
+              "mode": {
+                "displayName": "Heating circuit mode",
+                "editable": true,
+                "id": "9_9989",
+                "maxVal": "5",
+                "minVal": "0",
+                "name": "mode",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "OFF",
+                  "1": "Auto",
+                  "2": "Extra heating",
+                  "3": "setback",
+                  "4": "Continuous setback mode",
+                  "5": "Party"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "flowTempAtMinus10": {
+                "displayName": "Flow temperature SP at external temperature of -10°C",
+                "editable": true,
+                "id": "7_87",
+                "maxVal": "110",
+                "minVal": "10",
+                "name": "flowTempAtMinus10",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "51"
+              },
+              "flowTempAtPlus10": {
+                "displayName": "Flow temperature SP at external temperature of +10°C",
+                "editable": true,
+                "id": "7_88",
+                "maxVal": "110",
+                "minVal": "10",
+                "name": "flowTempAtPlus10",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "43"
+              },
+              "editable": {
+                "displayName": "Heating circuit operating mode can be edited",
+                "editable": false,
+                "id": "100012_9698",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "editable",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "0",
+                  "1": "1"
+                },
+                "unit": "",
+                "value": "1"
+              }
+            }
+          },
+          "timeWindowsView": [
+            {
+              "id": 56,
+              "weekDay": "MONDAY",
+              "phases": [
+                {
+                  "startHour": 6,
+                  "startMinute": 10,
+                  "endHour": 20,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 57,
+              "weekDay": "TUESDAY",
+              "phases": [
+                {
+                  "startHour": 6,
+                  "startMinute": 10,
+                  "endHour": 20,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 58,
+              "weekDay": "WEDNESDAY",
+              "phases": [
+                {
+                  "startHour": 6,
+                  "startMinute": 10,
+                  "endHour": 20,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 59,
+              "weekDay": "THURSDAY",
+              "phases": [
+                {
+                  "startHour": 6,
+                  "startMinute": 10,
+                  "endHour": 20,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 60,
+              "weekDay": "FRIDAY",
+              "phases": [
+                {
+                  "startHour": 6,
+                  "startMinute": 10,
+                  "endHour": 19,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 61,
+              "weekDay": "SATURDAY",
+              "phases": [
+                {
+                  "startHour": 7,
+                  "startMinute": 0,
+                  "endHour": 16,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 62,
+              "weekDay": "SUNDAY",
+              "phases": [
+                {
+                  "startHour": 9,
+                  "startMinute": 0,
+                  "endHour": 16,
+                  "endMinute": 0
+                }
+              ]
+            }
+          ],
+          "stateView": [
+            {
+              "displayName": "Actual flow temperature",
+              "editable": false,
+              "id": "3_21",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "actualFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "46"
+            },
+            {
+              "displayName": "Flow temperature setpoint",
+              "editable": false,
+              "id": "3_22",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "setFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "46"
+            },
+            {
+              "displayName": "Outside air temperature",
+              "editable": false,
+              "id": "3_4",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "outAirTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "4"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Flow temperature SP at external temperature of -10°C",
+              "editable": true,
+              "id": "7_87",
+              "maxVal": "110",
+              "minVal": "10",
+              "name": "flowTempAtMinus10",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "51"
+            },
+            {
+              "displayName": "Flow temperature SP at external temperature of +10°C",
+              "editable": true,
+              "id": "7_88",
+              "maxVal": "110",
+              "minVal": "10",
+              "name": "flowTempAtPlus10",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "43"
+            },
+            {
+              "displayName": "Switch off heating circuit pump when outfeed setpoint is lower than",
+              "editable": true,
+              "id": "7_76",
+              "maxVal": "30",
+              "minVal": "5",
+              "name": "desiredRoomTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "20"
+            },
+            {
+              "displayName": "Reduction of flow temperature in setback mode",
+              "editable": true,
+              "id": "7_79",
+              "maxVal": "70",
+              "minVal": "0",
+              "name": "setbackReductionFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "15"
+            },
+            {
+              "displayName": "External temperature, at which heating circuit pump switches off in heating mode",
+              "editable": true,
+              "id": "7_80",
+              "maxVal": "50",
+              "minVal": "-20",
+              "name": "circuitPumpOnOutAirTempLimitHeating",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "18"
+            },
+            {
+              "displayName": "External temperature, at which heating circuit pump switches off in setback mode",
+              "editable": true,
+              "id": "7_81",
+              "maxVal": "50",
+              "minVal": "-20",
+              "name": "circuitPumpOnOutAirTempLimitSetback",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "7"
+            },
+            {
+              "displayName": "Frost protection temperature",
+              "editable": true,
+              "id": "7_86",
+              "maxVal": "20",
+              "minVal": "-10",
+              "name": "frostProtectionTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "10"
+            },
+            {
+              "displayName": "From which temperature at storage tank top should the overheating protection be activated",
+              "editable": true,
+              "id": "7_1419",
+              "maxVal": "120",
+              "minVal": "60",
+              "name": "bufferOverheatingProtection",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "120"
+            }
+          ],
+          "standardName": "Heating Circuit 01"
+        },
+        "300_3110": {
+          "componentId": "300_3110",
+          "displayName": "Heating circuit 02",
+          "displayCategory": "Heating circuit",
+          "componentNumber": 2,
+          "type": "CIRCUIT",
+          "subType": "OUT_TEMP_CRTL",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=circuit&outAirTemp=4%C2%B0C&actualFlowTemp=50%C2%B0C&roomTemp=-&isRoomSensorAvailable=false&pumpControl=1&isPumpActive=true",
+            "pictureParams": {
+              "actualFlowTemp": {
+                "displayName": "Actual flow temperature",
+                "editable": false,
+                "id": "3_25",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "actualFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "50"
+              },
+              "outAirTemp": {
+                "displayName": "Outside air temperature",
+                "editable": false,
+                "id": "3_4",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "outAirTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "4"
+              },
+              "circuitPumpControl": {
+                "displayName": "Heating circuit pump",
+                "editable": false,
+                "id": "17_1",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "circuitPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "1"
+              }
+            },
+            "infoParams": {
+              "setFlowTemp": {
+                "displayName": "Flow temperature setpoint",
+                "editable": false,
+                "id": "3_26",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "setFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "49"
+              }
+            },
+            "configParams": {
+              "mode": {
+                "displayName": "Heating circuit mode",
+                "editable": true,
+                "id": "9_9988",
+                "maxVal": "5",
+                "minVal": "0",
+                "name": "mode",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "OFF",
+                  "1": "Auto",
+                  "2": "Extra heating",
+                  "3": "setback",
+                  "4": "Continuous setback mode",
+                  "5": "Party"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "flowTempAtMinus10": {
+                "displayName": "Flow temperature SP at external temperature of -10°C",
+                "editable": true,
+                "id": "7_101",
+                "maxVal": "110",
+                "minVal": "10",
+                "name": "flowTempAtMinus10",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "54"
+              },
+              "flowTempAtPlus10": {
+                "displayName": "Flow temperature SP at external temperature of +10°C",
+                "editable": true,
+                "id": "7_102",
+                "maxVal": "110",
+                "minVal": "10",
+                "name": "flowTempAtPlus10",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "46"
+              },
+              "editable": {
+                "displayName": "Heating circuit operating mode can be edited",
+                "editable": false,
+                "id": "100012_9697",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "editable",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "0",
+                  "1": "1"
+                },
+                "unit": "",
+                "value": "1"
+              }
+            }
+          },
+          "timeWindowsView": [
+            {
+              "id": 63,
+              "weekDay": "MONDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 0,
+                  "endHour": 21,
+                  "endMinute": 40
+                }
+              ]
+            },
+            {
+              "id": 64,
+              "weekDay": "TUESDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 0,
+                  "endHour": 21,
+                  "endMinute": 40
+                }
+              ]
+            },
+            {
+              "id": 65,
+              "weekDay": "WEDNESDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 0,
+                  "endHour": 21,
+                  "endMinute": 40
+                }
+              ]
+            },
+            {
+              "id": 66,
+              "weekDay": "THURSDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 0,
+                  "endHour": 21,
+                  "endMinute": 40
+                }
+              ]
+            },
+            {
+              "id": 67,
+              "weekDay": "FRIDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 0,
+                  "endHour": 22,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 68,
+              "weekDay": "SATURDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 30,
+                  "endHour": 22,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 69,
+              "weekDay": "SUNDAY",
+              "phases": [
+                {
+                  "startHour": 5,
+                  "startMinute": 30,
+                  "endHour": 21,
+                  "endMinute": 40
+                }
+              ]
+            }
+          ],
+          "stateView": [
+            {
+              "displayName": "Actual flow temperature",
+              "editable": false,
+              "id": "3_25",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "actualFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "50"
+            },
+            {
+              "displayName": "Flow temperature setpoint",
+              "editable": false,
+              "id": "3_26",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "setFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "49"
+            },
+            {
+              "displayName": "Outside air temperature",
+              "editable": false,
+              "id": "3_4",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "outAirTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "4"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Flow temperature SP at external temperature of -10°C",
+              "editable": true,
+              "id": "7_101",
+              "maxVal": "110",
+              "minVal": "10",
+              "name": "flowTempAtMinus10",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "54"
+            },
+            {
+              "displayName": "Flow temperature SP at external temperature of +10°C",
+              "editable": true,
+              "id": "7_102",
+              "maxVal": "110",
+              "minVal": "10",
+              "name": "flowTempAtPlus10",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "46"
+            },
+            {
+              "displayName": "Switch off heating circuit pump when outfeed setpoint is lower than",
+              "editable": true,
+              "id": "7_90",
+              "maxVal": "30",
+              "minVal": "5",
+              "name": "desiredRoomTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "20"
+            },
+            {
+              "displayName": "Reduction of flow temperature in setback mode",
+              "editable": true,
+              "id": "7_93",
+              "maxVal": "70",
+              "minVal": "0",
+              "name": "setbackReductionFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "15"
+            },
+            {
+              "displayName": "External temperature, at which heating circuit pump switches off in heating mode",
+              "editable": true,
+              "id": "7_94",
+              "maxVal": "50",
+              "minVal": "-20",
+              "name": "circuitPumpOnOutAirTempLimitHeating",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "18"
+            },
+            {
+              "displayName": "External temperature, at which heating circuit pump switches off in setback mode",
+              "editable": true,
+              "id": "7_95",
+              "maxVal": "50",
+              "minVal": "-20",
+              "name": "circuitPumpOnOutAirTempLimitSetback",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "9"
+            },
+            {
+              "displayName": "Frost protection temperature",
+              "editable": true,
+              "id": "7_100",
+              "maxVal": "20",
+              "minVal": "-10",
+              "name": "frostProtectionTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "10"
+            },
+            {
+              "displayName": "From which temperature at storage tank top should the overheating protection be activated",
+              "editable": true,
+              "id": "7_1420",
+              "maxVal": "120",
+              "minVal": "60",
+              "name": "bufferOverheatingProtection",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "120"
+            }
+          ],
+          "standardName": "Heating Circuit 02"
+        },
+        "200_2100": {
+          "componentId": "200_2100",
+          "displayName": "DHW tank 01",
+          "displayCategory": "DHW tank",
+          "componentNumber": 1,
+          "type": "DHW",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=dhw&dhwTempTop=76%C2%B0C&dhwLoad=4&pumpControl=0%25&isPumpActive=false",
+            "pictureParams": {
+              "dhwTempTop": {
+                "displayName": "DHW tank top temperature",
+                "editable": false,
+                "id": "3_93",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "dhwTempTop",
+                "notificationConfigurable": true,
+                "paramNotificationConfig": {
+                  "paramNotificationConfigItems": [
+                    {
+                      "op": "LT",
+                      "val": 50.0,
+                      "text": "Boiler 50"
+                    }
+                  ]
+                },
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "76"
+              },
+              "dhwPumpControl": {
+                "displayName": "DHW tank pump control",
+                "editable": false,
+                "id": "3_144",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "dhwPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "0"
+              }
+            },
+            "infoParams": {
+              "reloadBelowTemp": {
+                "displayName": "Reload if DHW tank temperature is below",
+                "editable": true,
+                "id": "7_342",
+                "maxVal": "90",
+                "minVal": "1",
+                "name": "reloadBelowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "60"
+              }
+            },
+            "configParams": {
+              "mode": {
+                "displayName": "DHW tank mode",
+                "editable": true,
+                "id": "9_9971",
+                "maxVal": "2",
+                "minVal": "1",
+                "name": "mode",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "1": "Auto",
+                  "2": "Extraloading"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "setDhwTemp": {
+                "displayName": "Set DHW temperature",
+                "editable": true,
+                "id": "7_339",
+                "maxVal": "100",
+                "minVal": "10",
+                "name": "setDhwTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "50"
+              }
+            }
+          },
+          "timeWindowsView": [
+            {
+              "id": 0,
+              "weekDay": "MONDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "weekDay": "TUESDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "weekDay": "WEDNESDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 3,
+              "weekDay": "THURSDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 4,
+              "weekDay": "FRIDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 5,
+              "weekDay": "SATURDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 6,
+              "weekDay": "SUNDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            }
+          ],
+          "stateView": [
+            {
+              "displayName": "DHW tank top temperature",
+              "editable": false,
+              "id": "3_93",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "dhwTempTop",
+              "notificationConfigurable": true,
+              "paramNotificationConfig": {
+                "paramNotificationConfigItems": [
+                  {
+                    "op": "LT",
+                    "val": 50.0,
+                    "text": "Boiler 50"
+                  }
+                ]
+              },
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "76"
+            },
+            {
+              "displayName": "DHW tank pump control",
+              "editable": false,
+              "id": "3_144",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "dhwPumpControl",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "0"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Set DHW temperature",
+              "editable": true,
+              "id": "7_339",
+              "maxVal": "100",
+              "minVal": "10",
+              "name": "setDhwTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "50"
+            },
+            {
+              "displayName": "Reload if DHW tank temperature is below",
+              "editable": true,
+              "id": "7_342",
+              "maxVal": "90",
+              "minVal": "1",
+              "name": "reloadBelowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "60"
+            }
+          ],
+          "standardName": "DHW tank 01"
+        },
+        "400_4100": {
+          "componentId": "400_4100",
+          "displayName": "Buffer tank 01",
+          "displayCategory": "Buffer tank",
+          "componentNumber": 1,
+          "type": "BUFFER_TANK",
+          "subType": "NEW_GENERATION",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=buffer&boilerTemp=77%C2%B0C&state=true&bufferTankCharge=85%25&bufferTankChargeDiscrete=4&bufferTempTop=76%C2%B0C&bufferTempBottom=59%C2%B0C&pumpControl=69%25&isPumpActive=true&componentVariant=four_sensors&bufferTempMiddle1=76%C2%B0C&bufferTempMiddle2=75%C2%B0C",
+            "pictureParams": {
+              "bufferTankCharge": {
+                "displayName": "Buffer tank charge",
+                "editable": false,
+                "id": "3_447",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferTankCharge",
+                "notificationConfigurable": true,
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "85"
+              },
+              "bufferTankChargeDiskret": {
+                "displayName": "Pufferladezustand Diskret",
+                "editable": false,
+                "id": "3_448",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferTankChargeDiskret",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "4"
+              },
+              "boilerTemp": {
+                "displayName": "Boiler temperature",
+                "editable": false,
+                "id": "3_0",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "boilerTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "77"
+              },
+              "bufferTempTop": {
+                "displayName": "Buffer tank top temperature",
+                "editable": false,
+                "id": "3_118",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempTop",
+                "notificationConfigurable": true,
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "76"
+              },
+              "bufferTempMiddleNewGeneration2": {
+                "displayName": "Storage tank temperature, sensor 2",
+                "editable": false,
+                "id": "3_524",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempMiddleNewGeneration2",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "76"
+              },
+              "bufferTempMiddleNewGeneration3": {
+                "displayName": "Storage tank temperature, sensor 3",
+                "editable": false,
+                "id": "3_525",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempMiddleNewGeneration3",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "75"
+              },
+              "bufferSensorAmount": {
+                "displayName": "Sensor for storage tank 1 with multi-sensor management",
+                "editable": true,
+                "id": "7_1785",
+                "maxVal": "8",
+                "minVal": "2",
+                "name": "bufferSensorAmount",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "4"
+              },
+              "bufferTempBottom": {
+                "displayName": "Buffer tank bottom temperature",
+                "editable": false,
+                "id": "3_120",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempBottom",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "59"
+              },
+              "bufferPumpControl": {
+                "displayName": "Buffer tank pump control",
+                "editable": false,
+                "id": "3_140",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "69"
+              },
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling",
+                  "89": "Awaiting shutdown (SH)",
+                  "90": "Cleaning (SH)"
+                },
+                "unit": "",
+                "value": "3"
+              }
+            },
+            "infoParams": {},
+            "configParams": {}
+          },
+          "timeWindowsView": [
+            {
+              "id": 182,
+              "weekDay": "MONDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 183,
+              "weekDay": "TUESDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 184,
+              "weekDay": "WEDNESDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 185,
+              "weekDay": "THURSDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 186,
+              "weekDay": "FRIDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 187,
+              "weekDay": "SATURDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            },
+            {
+              "id": 188,
+              "weekDay": "SUNDAY",
+              "phases": [
+                {
+                  "startHour": 0,
+                  "startMinute": 0,
+                  "endHour": 24,
+                  "endMinute": 0
+                }
+              ]
+            }
+          ],
+          "stateView": [
+            {
+              "displayName": "Buffer tank top temperature",
+              "editable": false,
+              "id": "3_118",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempTop",
+              "notificationConfigurable": true,
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "76"
+            },
+            {
+              "displayName": "Storage tank temperature, sensor 2",
+              "editable": false,
+              "id": "3_524",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempMiddleNewGeneration2",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "76"
+            },
+            {
+              "displayName": "Storage tank temperature, sensor 3",
+              "editable": false,
+              "id": "3_525",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempMiddleNewGeneration3",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "75"
+            },
+            {
+              "displayName": "Buffer tank bottom temperature",
+              "editable": false,
+              "id": "3_120",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempBottom",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "59"
+            },
+            {
+              "displayName": "Buffer tank charge",
+              "editable": false,
+              "id": "3_447",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "bufferTankCharge",
+              "notificationConfigurable": true,
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "85"
+            },
+            {
+              "displayName": "Buffer tank pump control",
+              "editable": false,
+              "id": "3_140",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "bufferPumpControl",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "69"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Heating circuit release from following buffer tank temperature",
+              "editable": true,
+              "id": "7_443",
+              "maxVal": "100",
+              "minVal": "0",
+              "name": "circuitReleaseTempLimit",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "40"
+            }
+          ],
+          "standardName": "Buffer tank 01"
+        }
+      }
+    },
+    "2002": {
+      "facility": {
+        "facilityId": 2002,
+        "equipmentNumber": "100000002",
+        "status": "OK",
+        "name": "Facility 2",
+        "address": null,
+        "owner": "Max Mustermann",
+        "role": "OWNER",
+        "favorite": false,
+        "allowMessages": true,
+        "subscribedNotifications": true,
+        "pictureUrl": "https://connect-api.froeling.com/connect/v1.0/resources/service/user/1000/facility/2002/picture",
+        "facilityGeneration": "GEN_3200",
+        "protocol3200Info": {
+          "hoursSinceLastMaintenance": "5448",
+          "operationHours": "5448",
+          "active": true,
+          "productType": "S4 Turbo 60",
+          "status": "OK"
+        }
+      },
+      "component_list": [
+        {
+          "dtoType": "componentListing",
+          "componentId": "1_100",
+          "componentNumber": 1,
+          "displayCategory": "Boiler",
+          "displayName": "Boiler",
+          "standardName": "Boiler",
+          "subType": "FIREWOOD",
+          "type": "BOILER"
+        },
+        {
+          "dtoType": "componentListing",
+          "componentId": "400_4100",
+          "componentNumber": 1,
+          "displayCategory": "Buffer tank",
+          "displayName": "Puffer 01",
+          "standardName": "Buffer tank 01",
+          "subType": "NEW_GENERATION",
+          "type": "BUFFER_TANK"
+        }
+      ],
+      "components": {
+        "1_100": {
+          "componentId": "1_100",
+          "displayName": "Boiler",
+          "displayCategory": "Boiler",
+          "componentNumber": 1,
+          "type": "BOILER",
+          "subType": "FIREWOOD",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=boiler&isFlueGasTempAfterCond=false&flueGasTemp=186%C2%B0C&flueGasTempAfterCondenser=-&fanControl=93%25&resOxygenContent=7.1%25&boilerTemp=78%C2%B0C&state=true&pumpControl=79%25&isPumpActive=true&componentVariant=firewood&returnFlowTemp=59%C2%B0C&isReturnFlowTempAvailable=true",
+            "pictureParams": {
+              "boilerTemp": {
+                "displayName": "Boiler temperature",
+                "editable": false,
+                "id": "3_0",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "boilerTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "78"
+              },
+              "flueGasTemp": {
+                "displayName": "Flue gas temperature",
+                "editable": false,
+                "id": "3_1",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "flueGasTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "186"
+              },
+              "fanControl": {
+                "displayName": "ID fan control",
+                "editable": false,
+                "id": "3_15",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "fanControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "93"
+              },
+              "resOxygenContent": {
+                "displayName": "Residual oxygen content",
+                "editable": false,
+                "id": "3_3",
+                "maxVal": "3200.0",
+                "minVal": "-3200.0",
+                "name": "resOxygenContent",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "7.1"
+              },
+              "returnFlowTemp": {
+                "displayName": "Return sensor",
+                "editable": false,
+                "id": "3_10",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "returnFlowTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "59"
+              },
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling"
+                },
+                "unit": "",
+                "value": "3"
+              },
+              "bufferPumpControl": {
+                "displayName": "Buffer tank pump control",
+                "editable": false,
+                "id": "3_140",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "79"
+              }
+            },
+            "infoParams": {
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling"
+                },
+                "unit": "",
+                "value": "3"
+              },
+              "operationHours": {
+                "displayName": "Operation hours",
+                "editable": false,
+                "id": "70_98",
+                "maxVal": "65535",
+                "minVal": "0",
+                "name": "operationHours",
+                "parameterType": "NumValueObject",
+                "unit": "h",
+                "value": "5448"
+              },
+              "hoursSinceLastMaintenance": {
+                "displayName": "Hours since last maintenance",
+                "editable": false,
+                "id": "3_213",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "hoursSinceLastMaintenance",
+                "parameterType": "NumValueObject",
+                "unit": "h",
+                "value": "5448"
+              },
+              "operationHoursIgnition": {
+                "displayName": "Operation hours in slumber",
+                "editable": false,
+                "id": "3_115",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "operationHoursIgnition",
+                "parameterType": "NumValueObject",
+                "unit": "h",
+                "value": "1"
+              }
+            },
+            "configParams": {
+              "mode2": {
+                "displayName": "Boiler status",
+                "editable": true,
+                "id": "100011_9963",
+                "maxVal": "2",
+                "minVal": "1",
+                "name": "mode2",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "1": "Domestic hot water",
+                  "2": "Automatic"
+                },
+                "unit": "",
+                "value": "2"
+              },
+              "remoteOn": {
+                "displayName": "Remote control via connect possible",
+                "editable": true,
+                "id": "8_1085",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "remoteOn",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "NO",
+                  "1": "YES"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "autoIgnition": {
+                "displayName": "Automatic ignition",
+                "editable": true,
+                "id": "8_593",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "autoIgnition",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "NO",
+                  "1": "YES"
+                },
+                "unit": "",
+                "value": "0"
+              },
+              "startIgnition": {
+                "displayName": "Start ignition",
+                "editable": true,
+                "id": "61_594",
+                "maxVal": "4",
+                "minVal": "0",
+                "name": "startIgnition",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "Date and time",
+                  "1": "Immediate ignit.",
+                  "2": "Ext. release",
+                  "3": "Buffer tank min",
+                  "4": "Buffer < f.flow"
+                },
+                "unit": "",
+                "value": "1"
+              },
+              "ignitionDate": {
+                "displayName": "Ignition time (DD.MM.YYYY - hh:mm)",
+                "editable": true,
+                "id": "66_652",
+                "maxVal": "2127-15-15T00:00",
+                "minVal": "2000-00-16T00:00",
+                "name": "ignitionDate",
+                "parameterType": "IgnitionValueObject",
+                "unit": "",
+                "value": "0000-00-00T00:00"
+              },
+              "ignitionTime": {
+                "displayName": "Ignition time (DD.MM.YYYY - hh:mm)",
+                "editable": true,
+                "id": "10_653",
+                "maxVal": "0000-00-00T76:231",
+                "minVal": "0000-00-00T00:24",
+                "name": "ignitionTime",
+                "parameterType": "TimeValueObject",
+                "unit": "",
+                "value": "0000-00-00T00:00"
+              },
+              "allowIgnition": {
+                "displayName": "Zündbereit",
+                "editable": true,
+                "id": "8_1687",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "allowIgnition",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "NO",
+                  "1": "YES"
+                },
+                "unit": "",
+                "value": "0"
+              },
+              "ignitionWhenBufferTempBelow": {
+                "displayName": "Ignition when buffer temperature below",
+                "editable": false,
+                "id": "CAL_B_1",
+                "maxVal": "0",
+                "minVal": "0",
+                "name": "ignitionWhenBufferTempBelow",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "65.0"
+              },
+              "ignitionConfigured": {
+                "displayName": "Ignition configured",
+                "editable": false,
+                "id": "INL_B_1",
+                "maxVal": "1",
+                "minVal": "0",
+                "name": "ignitionConfigured",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "1"
+              }
+            }
+          },
+          "timeWindowsView": [],
+          "stateView": [
+            {
+              "displayName": "Boiler temperature",
+              "editable": false,
+              "id": "3_0",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "boilerTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "78"
+            },
+            {
+              "displayName": "Flue gas temperature",
+              "editable": false,
+              "id": "3_1",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "flueGasTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "186"
+            },
+            {
+              "displayName": "ID fan control",
+              "editable": false,
+              "id": "3_15",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "fanControl",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "93"
+            },
+            {
+              "displayName": "Residual oxygen content",
+              "editable": false,
+              "id": "3_3",
+              "maxVal": "3200.0",
+              "minVal": "-3200.0",
+              "name": "resOxygenContent",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "7.1"
+            },
+            {
+              "displayName": "Primary air",
+              "editable": false,
+              "id": "3_16",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "primaryAir",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "99"
+            },
+            {
+              "displayName": "Secondary air",
+              "editable": false,
+              "id": "3_17",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "secondaryAir",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "24"
+            },
+            {
+              "displayName": "Return sensor",
+              "editable": false,
+              "id": "3_10",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "returnFlowTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "59"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Boiler temperature setpoint",
+              "editable": true,
+              "id": "7_28",
+              "maxVal": "90",
+              "minVal": "70",
+              "name": "boilerSetTemp",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "80"
+            }
+          ],
+          "standardName": "Boiler"
+        },
+        "400_4100": {
+          "componentId": "400_4100",
+          "displayName": "Puffer 01",
+          "displayCategory": "Buffer tank",
+          "componentNumber": 1,
+          "type": "BUFFER_TANK",
+          "subType": "NEW_GENERATION",
+          "topView": {
+            "pictureUrl": "https://connect-api.froeling.com/ctvps/v1.0/resources/service/componentTopViewPicture?lang=en&componentType=buffer&boilerTemp=78%C2%B0C&state=true&bufferTankCharge=59%25&bufferTankChargeDiscrete=2&bufferTempTop=67%C2%B0C&bufferTempBottom=49%C2%B0C&pumpControl=79%25&isPumpActive=true&componentVariant=two_sensors",
+            "pictureParams": {
+              "bufferTankCharge": {
+                "displayName": "Buffer tank charge",
+                "editable": false,
+                "id": "3_447",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferTankCharge",
+                "notificationConfigurable": true,
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "59"
+              },
+              "bufferTankChargeDiskret": {
+                "displayName": "Pufferladezustand Diskret",
+                "editable": false,
+                "id": "3_448",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferTankChargeDiskret",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "2"
+              },
+              "boilerTemp": {
+                "displayName": "Boiler temperature",
+                "editable": false,
+                "id": "3_0",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "boilerTemp",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "78"
+              },
+              "bufferTempTop": {
+                "displayName": "Buffer tank top temperature",
+                "editable": false,
+                "id": "3_118",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempTop",
+                "notificationConfigurable": true,
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "67"
+              },
+              "bufferSensorAmount": {
+                "displayName": "Sensor for storage tank 1 with multi-sensor management",
+                "editable": true,
+                "id": "7_1785",
+                "maxVal": "8",
+                "minVal": "2",
+                "name": "bufferSensorAmount",
+                "parameterType": "NumValueObject",
+                "unit": "",
+                "value": "2"
+              },
+              "bufferTempBottom": {
+                "displayName": "Buffer tank bottom temperature",
+                "editable": false,
+                "id": "3_120",
+                "maxVal": "16000",
+                "minVal": "-16000",
+                "name": "bufferTempBottom",
+                "parameterType": "NumValueObject",
+                "unit": "°C",
+                "value": "49"
+              },
+              "bufferPumpControl": {
+                "displayName": "Buffer tank pump control",
+                "editable": false,
+                "id": "3_140",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "bufferPumpControl",
+                "parameterType": "NumValueObject",
+                "unit": "%",
+                "value": "79"
+              },
+              "state": {
+                "displayName": "Kesselzustand",
+                "editable": false,
+                "id": "77_457",
+                "maxVal": "32000",
+                "minVal": "-32000",
+                "name": "state",
+                "parameterType": "StringValueObject",
+                "stringListKeyValues": {
+                  "0": "FAULT",
+                  "1": "Boiler off",
+                  "2": "Heating up",
+                  "3": "Heating",
+                  "4": "Slumber",
+                  "5": "Off",
+                  "6": "Door open",
+                  "7": "Preparation",
+                  "8": "Pre-heating",
+                  "9": "Ignition",
+                  "10": "Shutdown wait",
+                  "11": "Shutdown wait 1",
+                  "12": "Shutdown feed 1",
+                  "13": "Shutdown wait 2",
+                  "14": "Shutdown feed 2",
+                  "15": "Cleaning",
+                  "16": "Wait 2h",
+                  "17": "Suction / Heating",
+                  "18": "Ignition fault",
+                  "19": "Standby",
+                  "20": "Close grate",
+                  "21": "Empty stoker",
+                  "22": "Pre-Heating",
+                  "23": "Suction",
+                  "24": "Close BBF",
+                  "25": "Open BBF",
+                  "26": "Tilt grate",
+                  "27": "Warming-Up / Ignition",
+                  "28": "Empty feed",
+                  "29": "Stoker fill",
+                  "30": "Warming-Up Lambda Probe",
+                  "31": "FD fan run-on I",
+                  "32": "FD fan run-on II",
+                  "33": "Stopped",
+                  "34": "Additional Ignition",
+                  "35": "Ignition wait",
+                  "36": "TS: Close BBF",
+                  "37": "TS: Ventilate boiler",
+                  "38": "TS: Ignition",
+                  "39": "TS: min. feed",
+                  "40": "Close BBF",
+                  "41": "FAULT: HL/ES",
+                  "42": "FAULT: Tilting grate",
+                  "43": "FAULT:  C.C.Overpressure",
+                  "44": "FAULT: Door Switch",
+                  "45": "FAULT: ID Fan",
+                  "46": "FAULT: Heating system",
+                  "47": "ERROR: STL/EO",
+                  "48": "ERROR: Tilting grate",
+                  "49": "ERROR: C.C. Overpressure",
+                  "50": "ERROR: Door Switch",
+                  "51": "ERROR: ID Fan",
+                  "52": "ERROR: Heating system",
+                  "53": "ERROR: Stoker",
+                  "54": "FAULT: Stoker",
+                  "55": "TS: Empty stoker",
+                  "56": "Purge",
+                  "57": "FAULT: wood chip",
+                  "58": "ERROR: Wood chip",
+                  "59": "Emerg. Oper.: Door open",
+                  "60": "Emerg. Oper.: Heating up",
+                  "61": "Emerg. Oper.: Heating",
+                  "62": "ERROR: STL/EO",
+                  "63": "ERROR: General",
+                  "64": "Emerg. Oper.: Shutdown",
+                  "65": "Self test active",
+                  "66": "Troubleshooting 20min",
+                  "67": "ERROR: Drop box",
+                  "68": "FAULT: Drop box",
+                  "69": "Cleaning possible",
+                  "70": "Heating - Cleaning",
+                  "71": "LW Heating up",
+                  "72": "LW Heating",
+                  "73": "LW Heat/Shut down",
+                  "74": "FAULT save",
+                  "75": "FGR run-on",
+                  "76": "Clean FGR",
+                  "77": "Igniton OFF",
+                  "78": "Clean elec. separator",
+                  "79": "Heating wizard",
+                  "80": "Ignite firewood boiler",
+                  "81": "SH fault",
+                  "82": "Sensor check",
+                  "83": "Slumber",
+                  "84": "Door open",
+                  "85": "Door open",
+                  "86": "Heating",
+                  "87": "Casing cooling",
+                  "88": "Casing cooling"
+                },
+                "unit": "",
+                "value": "3"
+              }
+            },
+            "infoParams": {},
+            "configParams": {}
+          },
+          "timeWindowsView": [],
+          "stateView": [
+            {
+              "displayName": "Buffer tank top temperature",
+              "editable": false,
+              "id": "3_118",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempTop",
+              "notificationConfigurable": true,
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "67"
+            },
+            {
+              "displayName": "Buffer tank bottom temperature",
+              "editable": false,
+              "id": "3_120",
+              "maxVal": "16000",
+              "minVal": "-16000",
+              "name": "bufferTempBottom",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "49"
+            },
+            {
+              "displayName": "Buffer tank charge",
+              "editable": false,
+              "id": "3_447",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "bufferTankCharge",
+              "notificationConfigurable": true,
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "59"
+            },
+            {
+              "displayName": "Buffer tank pump control",
+              "editable": false,
+              "id": "3_140",
+              "maxVal": "32000",
+              "minVal": "-32000",
+              "name": "bufferPumpControl",
+              "parameterType": "NumValueObject",
+              "unit": "%",
+              "value": "79"
+            }
+          ],
+          "setupView": [
+            {
+              "displayName": "Heating circuit release from following buffer tank temperature",
+              "editable": true,
+              "id": "7_443",
+              "maxVal": "100",
+              "minVal": "0",
+              "name": "circuitReleaseTempLimit",
+              "parameterType": "NumValueObject",
+              "unit": "°C",
+              "value": "30"
+            }
+          ],
+          "standardName": "Buffer tank 01"
+        }
+      }
+    }
+  }
+}
