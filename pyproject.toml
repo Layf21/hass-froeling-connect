@@ -6,7 +6,7 @@ version = "0.0.2"
 requires-python = ">=3.14.2"
 # Must match "requirements" in custom_components/froeling_connect/manifest.json
 # (checked by tests/test_manifest.py).
-dependencies = ["froeling-connect==0.2.0"]
+dependencies = ["froeling-connect==0.3.0"]
 
 [dependency-groups]
 dev = [{ include-group = "lint" }, { include-group = "test" }]

@@ -93,8 +93,16 @@ def _active_and_next_change(
 
     now_minute = now.weekday() * _MINUTES_PER_DAY + now.hour * 60 + now.minute
     active = any(start <= now_minute < end for start, end in merged)
+    # A real change happens within a week; boundaries further out only come
+    # from the repeated weeks (e.g. a schedule that is always on).
     next_boundary = min(
-        (b for interval in merged for b in interval if b > now_minute), default=None
+        (
+            b
+            for interval in merged
+            for b in interval
+            if now_minute < b <= now_minute + _MINUTES_PER_WEEK
+        ),
+        default=None,
     )
     if next_boundary is None:
         return active, None
@@ -204,6 +212,7 @@ class FroelingConnectTimeWindows(
     async def set_timewindows(
         self, timewindows: dict[str, list[dict[str, int]]]
     ) -> None:
+        """Service callback to set new timewindows."""
         if not self.coordinator.config_entry.data[CONF_SEND_CHANGES]:
             raise ServiceValidationError(
                 f"Sending changes is disabled for {self.coordinator.config_entry.title}. "
@@ -215,7 +224,9 @@ class FroelingConnectTimeWindows(
             except ValueError as e:
                 raise ServiceValidationError(f"Invalid timewindows: {e}") from e
             try:
-                facility = await self.coordinator.froeling.get_facility(self._idx[0]) # Could be removed
+                facility = await self.coordinator.froeling.get_facility(
+                    self._idx[0]
+                )  # Could be removed
                 await facility.update_time_windows(new_timewindows)
             except AuthenticationError as e:
                 self.coordinator.config_entry.async_start_reauth(self.hass)

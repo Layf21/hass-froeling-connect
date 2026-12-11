@@ -1,12 +1,10 @@
 set_timewindows:
-  description: "Set the timewindows of a Froeling Connect component. Weekdays that are left out keep their current timewindows."
   target:
     entity:
       integration: froeling_connect
       domain: binary_sensor
   fields:
     timewindows:
-      description: "Phases per weekday, in the same format as the time window binary sensor's timewindows attribute."
       required: true
       example: |
         monday:
