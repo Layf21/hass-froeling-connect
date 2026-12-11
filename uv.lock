@@ -915,14 +915,14 @@ wheels = [
 
 [[package]]
 name = "froeling-connect"
-version = "0.2.0"
+version = "0.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/96/38/bfef9c42f830c1463614f94720e4626cb296d9ff11574e86f3bd217ae11b/froeling_connect-0.2.0.tar.gz", hash = "sha256:298baf78096d2ade946e134d1c8016ded58a2e5544c6206c99b4af4c0b9ff327", size = 26191, upload-time = "2025-11-19T16:11:16.968Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/5d/8b/a613403e5eb280771e3790f344b91285d023bb83b793457fa83cbf02a220/froeling_connect-0.3.0.tar.gz", hash = "sha256:44279727811f260245d2c61d05142f40d8bbc0ec0f46e2ec9b76b9298a913a7d", size = 34360, upload-time = "2026-12-02T21:34:40.303Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/47/67/7b849cfb271aa1b319622e3eca509f52552e7f20a61a87117bc73ae5c49d/froeling_connect-0.2.0-py3-none-any.whl", hash = "sha256:066a316d7376801d1d5db9841440915d5cf1e1a9e93e18239c594c449d79bcb7", size = 20300, upload-time = "2025-11-19T16:11:15.29Z" },
+    { url = "https://files.pythonhosted.org/packages/16/a9/92febc0b41bf65e8237f0b757477c5def811d62a9bb5a9c91a097b55afd8/froeling_connect-0.3.0-py3-none-any.whl", hash = "sha256:a26a82fe6bd255744567114087c18b79381fc08b950139c93ad101a1497b2bf0", size = 24091, upload-time = "2026-12-02T21:34:39.298Z" },
 ]
 
 [[package]]
@@ -1077,7 +1077,7 @@ test = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "froeling-connect", specifier = "==0.2.0" }]
+requires-dist = [{ name = "froeling-connect", specifier = "==0.3.0" }]
 
 [package.metadata.requires-dev]
 dev = [
