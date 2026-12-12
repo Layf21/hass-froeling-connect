@@ -165,6 +165,16 @@ def notification_text(n: NotificationOverview, bodies: dict[int, str]) -> str | 
     return n.subject
 
 
+def notification_state(n: NotificationOverview, bodies: dict[int, str]) -> str | None:
+    """Return the sensor state of a notification.
+
+    The description from the body (e.g. "Check fuel outfeeder") is short enough
+    for dashboards. Without one, the full text (body, else subject) is used.
+    """
+    body = bodies.get(n.id) if n.id is not None else None
+    return state_text(parse_description(body) or notification_text(n, bodies))
+
+
 def state_text(text: str | None) -> str | None:
     """Return text usable as entity state: one line, at most 255 characters."""
     if text is None:

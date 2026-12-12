@@ -51,8 +51,8 @@ Each facility device gets these entities:
 
 | Entity | Description |
 |---|---|
-| `sensor.<facility>_last_notification` | Text (body) of the newest notification, falling back to its subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text), `solutions` (possible causes and solutions from Fröling: list of `reason`, `solution`), `recent_notifications` (the 5 newest notifications without connection losses, newest first: `id`, `timestamp`, `severity`, `code`, `subject`, `description`, `solutions`, `unread`) |
-| `sensor.<facility>_last_warning_fault` | Text of the newest warning, error or alarm, so later info notifications do not hide it. Attributes as the last notification sensor, without `recent_notifications` |
+| `sensor.<facility>_last_notification` | Short description of the newest notification (e.g. "Check fuel outfeeder"), falling back to its full text (body) or subject. Attributes: `notification_id`, `code`, `severity`, `timestamp`, `unread`, `subject`, `message` (full text), `solutions` (possible causes and solutions from Fröling: list of `reason`, `solution`), `recent_notifications` (the 5 newest notifications without connection losses, newest first: `id`, `timestamp`, `severity`, `code`, `subject`, `description`, `solutions`, `unread`) |
+| `sensor.<facility>_last_warning_fault` | Short description of the newest warning, error or alarm (fallback as above), so later info notifications do not hide it. Attributes as the last notification sensor, without `recent_notifications` |
 | `sensor.<facility>_unread_notifications` | Number of unread notifications (diagnostic) |
 | `binary_sensor.<facility>_unread_warning_fault` | On while the newest warning, error or alarm is unread |
 | `sensor.<facility>_last_connection_loss` | Time of the latest "boiler lost connection to the Connect server" notification (diagnostic) |
@@ -70,7 +70,7 @@ Notes:
   `last_connection_loss` sensor instead.
 * The notification text (body) needs one extra request per notification. It is fetched once for the 5 newest
   notifications, the newest warning/fault and new ones (at most 5 per poll), then cached. If that request fails, the subject is used and the body is fetched on the
-  next poll, so the sensor state can change from subject to body. Use the event entity to trigger automations.
+  next poll, so the sensor state can change from subject to description. Use the event entity to trigger automations.
 * `message`, `solutions` and `recent_notifications` are not stored in the recorder (state history). The `description` is the
   text after "Beschreibung:" in the body; while a body is not fetched yet, the text of the same error code is used.
 * Notifications that already exist when Home Assistant starts do not fire events. Notifications created while

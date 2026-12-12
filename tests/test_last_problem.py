@@ -20,7 +20,6 @@ from custom_components.froeling_connect.sensor import FroelingLastProblemSensor
 from .conftest import FACILITY_ID, new_notification_raw, setup_integration
 from .test_notification_details import (
     SOLUTIONS,
-    body_with_description,
     details_with_solutions,
     generic_raw,
 )
@@ -176,7 +175,7 @@ async def test_problem_outside_recent_gets_body_and_solutions(
     await setup_integration(hass, config_entry)
 
     state = hass.states.get(LAST_PROBLEM_SENSOR)
-    assert state.state == " ".join(body_with_description("Aschebox voll").split())
+    assert state.state == "Aschebox voll"
     assert state.attributes["solutions"] == SOLUTIONS
     assert "Beschreibung: Aschebox voll" in state.attributes["message"]
     recent_ids = [

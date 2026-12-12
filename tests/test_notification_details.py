@@ -102,6 +102,25 @@ async def test_last_notification_shows_body_and_subject_attribute(
     assert state.attributes["severity"] == "error"
 
 
+async def test_last_notification_state_is_description(
+    hass: HomeAssistant,
+    init_integration: MockConfigEntry,
+    mock_froeling: MagicMock,
+    initial_notifications_raw: list[dict[str, Any]],
+) -> None:
+    """With a description in the body, the state is just the description."""
+    body = body_with_description("Check fuel\r\n outfeeder")
+    mock_froeling.details_raw[1003] = details_raw(1003, body)
+    set_notifications(mock_froeling, [*initial_notifications_raw, generic_raw()])
+
+    await refresh_notifications(hass, init_integration)
+
+    state = hass.states.get(LAST_SENSOR)
+    assert state.state == "Check fuel outfeeder"
+    assert state.attributes["message"] == body.replace("\r\n", "\n")
+    assert state.attributes["subject"] == GENERIC_SUBJECT
+
+
 async def test_event_payload_contains_body_and_subject(
     hass: HomeAssistant,
     init_integration: MockConfigEntry,
