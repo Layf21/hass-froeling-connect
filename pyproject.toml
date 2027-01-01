@@ -10,10 +10,10 @@ dependencies = ["froeling-connect==0.2.0"]
 
 [dependency-groups]
 dev = [{ include-group = "lint" }, { include-group = "test" }]
-lint = ["ruff==0.17.6"]
+lint = ["ruff==0.17.8"]
 test = [
     # The version matches the Home Assistant version it tests against.
-    "pytest-homeassistant==2026.12.1",
+    "pytest-homeassistant==2026.12.3",
 ]
 
 [tool.uv]
