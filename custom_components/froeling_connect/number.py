@@ -96,10 +96,19 @@ class FroelingConnectNumber(
 
         self._attr_native_value = parameter.value
 
+    @property
+    def available(self) -> bool:
+        """Return False while the cloud response lacks this parameter."""
+        return super().available and self._idx in self.coordinator.data.parameters
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
-        parameter = self.coordinator.data.parameters[self._idx]
+        parameter = self.coordinator.data.parameters.get(self._idx)
+        if parameter is None:
+            # Missing in this cloud response; entity is unavailable
+            self.async_write_ha_state()
+            return
         self._attr_native_value = parameter.value
         self.parameter = parameter
 
