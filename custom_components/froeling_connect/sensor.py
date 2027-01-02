@@ -98,6 +98,11 @@ class FroelingConnectSensor(
 
         self._set_value()
 
+    @property
+    def available(self) -> bool:
+        """Return False while the cloud response lacks this parameter."""
+        return super().available and self._idx in self.coordinator.data.parameters
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -105,7 +110,9 @@ class FroelingConnectSensor(
         self.async_write_ha_state()
 
     def _set_value(self) -> None:
-        parameter = self.coordinator.data.parameters[self._idx]
+        parameter = self.coordinator.data.parameters.get(self._idx)
+        if parameter is None:
+            return  # Missing in this cloud response; entity is unavailable
 
         if (
             parameter.string_list_key_values

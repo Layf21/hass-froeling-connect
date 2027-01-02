@@ -169,3 +169,57 @@ async def test_update_failure_makes_entities_unavailable(
     register_api(mock_api, api_responses)
     await _poll(hass, freezer)
     assert _state(hass, "sensor", "2001_1_100_3_0") == "77"
+
+
+def _without_parameter(component: dict[str, Any], parameter_id: str) -> dict[str, Any]:
+    """Return a copy of a component response without one parameter."""
+
+    def strip(obj: Any) -> Any:
+        if isinstance(obj, dict):
+            return {
+                key: strip(value)
+                for key, value in obj.items()
+                if not (isinstance(value, dict) and value.get("id") == parameter_id)
+            }
+        if isinstance(obj, list):
+            return [
+                strip(item)
+                for item in obj
+                if not (isinstance(item, dict) and item.get("id") == parameter_id)
+            ]
+        return obj
+
+    return strip(component)
+
+
+async def test_missing_parameter_makes_only_its_entity_unavailable(
+    hass: HomeAssistant,
+    mock_config_entry: MockConfigEntry,
+    mock_api: AiohttpClientMocker,
+    api_responses: dict[str, Any],
+    freezer: FrozenDateTimeFactory,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A parameter missing from one response must not break the update."""
+    await _setup(hass, mock_config_entry)
+    assert _state(hass, "sensor", "2001_1_100_3_0") == "77"
+
+    component = api_responses["facilities"]["2001"]["components"]["1_100"]
+    mock_api.clear_requests()
+    for facility_id, facility in api_responses["facilities"].items():
+        for component_id, data in facility["components"].items():
+            if (facility_id, component_id) == ("2001", "1_100"):
+                data = _without_parameter(component, "3_0")
+            mock_api.get(component_url(facility_id, component_id), json=data)
+    register_api(mock_api, api_responses)  # rest of the API, components above win
+    await _poll(hass, freezer)
+
+    assert _state(hass, "sensor", "2001_1_100_3_0") == STATE_UNAVAILABLE
+    assert _state(hass, "sensor", "2001_1_100_77_457") == "Heating"
+    assert "KeyError" not in caplog.text
+    assert "Unexpected error updating listener" not in caplog.text
+
+    mock_api.clear_requests()
+    register_api(mock_api, api_responses)
+    await _poll(hass, freezer)
+    assert _state(hass, "sensor", "2001_1_100_3_0") == "77"

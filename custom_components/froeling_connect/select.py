@@ -84,6 +84,11 @@ class FroelingConnectNumber(
 
         self._set_current_option()
 
+    @property
+    def available(self) -> bool:
+        """Return False while the cloud response lacks this parameter."""
+        return super().available and self._idx in self.coordinator.data.parameters
+
     @callback
     def _handle_coordinator_update(self) -> None:
         """Handle updated data from the coordinator."""
@@ -92,7 +97,9 @@ class FroelingConnectNumber(
 
     def _set_current_option(self) -> str:
         """Set the current string value."""
-        parameter = self.coordinator.data.parameters[self._idx]
+        parameter = self.coordinator.data.parameters.get(self._idx)
+        if parameter is None:
+            return  # Missing in this cloud response; entity is unavailable
         if str(parameter.value) in parameter.string_list_key_values:
             self._attr_current_option = parameter.string_list_key_values[
                 str(parameter.value)
